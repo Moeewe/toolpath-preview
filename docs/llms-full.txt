@@ -1,0 +1,230 @@
+# Toolpath Preview: full text
+
+---
+
+URL: https://moeewe.github.io/toolpath-preview/
+Language: de
+
+# Maschinencode ansehen, bevor die Maschine ihn liest.
+
+Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Kostenlos für den Mac.
+
+Für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) Formate ansehen
+- Kostenlos, MIT-Lizenz
+- macOS 13 oder neuer
+- Apple Silicon und Intel
+- Keine Netzverbindung
+
+[Finder-Symbole von neun Beispieldateien: Druck, Fräsen, Plotter, Zünd-Relief, KUKA, ABB, UR, APT, Weber]
+
+Auch die Dateisymbole im Finder zeigen den Pfad.
+
+## In vier Schritten.
+
+### Laden
+
+Die ZIP-Datei laden und öffnen.
+
+### Verschieben
+
+`Toolpath Preview` in den Ordner Programme ziehen.
+
+### Einmal öffnen
+
+Das Programm einmal starten. Dabei meldet macOS die Vorschau an.
+
+### Leertaste
+
+Im Finder eine Datei wählen und die Leertaste drücken.
+
+## Drucken, Fräsen, Plotten, Roboter.
+
+Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen durch die Layer. T oben, F vorne, I schräg.
+
+[Vorschau eines G-Codes für einen 3D-Drucker: gewellte Vase, Layer blau bis rot]
+
+[Vorschau eines Fräsprogramms: Planfräsen, runde Tasche mit Bögen, Nut]
+
+[Vorschau eines KUKA-Programms mit LIN- und CIRC-Bewegungen]
+
+[Vorschau einer Zünd-PLT-Datei: 3D-Relief in Zeilen gefräst]
+
+## Was gelesen wird.
+
+Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsche gern als Issue auf GitHub.
+|Format |Endungen |Verstanden |
+|G-Code (3D-Druck) |`.gcode .gco .g` |Extrusion mit M82/M83/G92, Layer aus `;LAYER`-Kommentaren (Cura, PrusaSlicer, Bambu Studio, Orca), Temperaturen, Zeit aus dem Dateikopf |
+|G-Code (Fräsen, Laser) |`.nc .ngc .tap .cnc .mpf .spf .eia .din` |G0 Eilgang, G1 bis G3 Schnitt, Bögen mit I J K oder R in G17/G18/G19, G20 Zoll, Werkzeuge T, Spindel S, ( )-Kommentare |
+|Weber DXR |`.dxr` |`XE=[v*P1]`, Layer-Marker `V.E.GLOBAL[27]`, Unterprogramme, Temperaturvariablen; prüft die Dateiregeln der Weber-Steuerung |
+|HP-GL / HP-GL/2 |`.plt .hpgl .hpg .hgl` |PU PD PA PR, CI AA AR EA ER, Stifte SP; Plotter, Schneidplotter, Laser |
+|Zünd-HP-GL (3D-Fräsen) |`.plt` |MW x,y,z in 1/100 mm, Fräser XX351, Spindel XX150 |
+|KUKA KRL |`.src` |LIN, CIRC, PTP mit Koordinaten, `_REL`, `$VEL.CP` |
+|ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, benannte robtargets, `Offs()` |
+|Universal Robots |`.script .urscript` |movel, movep, movec, movej mit `p[…]` und Posen-Variablen |
+|APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+
+9
+
+Formatfamilien Druck, Fräsen, Plotter, Roboter
+
+30
+
+Dateiendungen eine App für alle
+
+0,2 s
+
+für 220 000 Bewegungen Lesezeit, gemessen auf einem Mac mit M-Chip
+
+## Was es prüft.
+
+Rot steht oben in der Vorschau, bevor die Datei an die Maschine geht.
+- NaN-Werte Koordinaten, die keine Zahl sind
+- Unter Z 0 Druckbewegungen unter dem Bett
+- Keine Extrusion ein Druckprogramm, das nichts fördert
+- Fehlende Punkte Roboterziele, die nur in der .dat-Datei stehen
+- Weber-Regeln Name höchstens 45 Zeichen, nur A–Z 0–9 _ -, Windows-Zeilenenden, reines ASCII
+
+## Fragen
+
+**Was kostet es?**
+
+Nichts. Toolpath Preview ist quelloffen unter der MIT-Lizenz.
+
+**Die Leertaste zeigt nur Text.**
+
+Das Programm muss in „Programme“ liegen und einmal geöffnet worden sein. Hilft das nicht: Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look, dort Toolpath Preview einschalten. Oder im Terminal `qlmanage -r` ausführen.
+
+**Liest die App meine Dateien irgendwohin?**
+
+Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff.
+
+**Eine .mod-Datei ist Musik, keine ABB-Datei.**
+
+Dann gibt die Vorschau ab und macOS zeigt, was es sonst zeigt.
+
+**Stimmt die angezeigte Zeit?**
+
+Steht eine Zeit im Dateikopf, wird sie gezeigt und als „Datei“ markiert. Sonst ist es eine Schätzung aus Weg und Vorschub, ohne Beschleunigung, also eher zu kurz.
+
+**Gibt es das für Windows?**
+
+Nein, nur für macOS 13 und neuer.
+
+Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
+
+Version 1.0.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
+
+---
+
+URL: https://moeewe.github.io/toolpath-preview/en/
+Language: en
+
+# See machine code before the machine reads it.
+
+Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Free for the Mac.
+
+Download for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) See the formats
+- Free, MIT licence
+- macOS 13 or later
+- Apple silicon and Intel
+- No network access
+
+[Finder icons of nine sample files: print, milling, plotter, Zünd relief, KUKA, ABB, UR, APT, Weber]
+
+The file icons in Finder show the path, too.
+
+## Four steps.
+
+### Download
+
+Download the ZIP file and open it.
+
+### Move
+
+Drag `Toolpath Preview` into Applications.
+
+### Open once
+
+Start the app once. macOS registers the preview then.
+
+### Space bar
+
+Select a file in Finder and press the space bar.
+
+## Printing, milling, plotting, robots.
+
+Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the layers. T top, F front, I iso.
+
+[Preview of 3D printer G-code: a wavy vase, layers blue to red]
+
+[Preview of a milling program: facing, a round pocket with arcs, a slot]
+
+[Preview of a KUKA program with LIN and CIRC moves]
+
+[Preview of a Zünd PLT file: a 3D relief milled in lines]
+
+## What it reads.
+
+Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF. Requests welcome as GitHub issues.
+|Format |Extensions |Understood |
+|G-code (3D printing) |`.gcode .gco .g` |Extrusion with M82/M83/G92, layers from `;LAYER` comments (Cura, PrusaSlicer, Bambu Studio, Orca), temperatures, time from the header |
+|G-code (milling, laser) |`.nc .ngc .tap .cnc .mpf .spf .eia .din` |G0 rapids, G1 to G3 cuts, arcs with I J K or R in G17/G18/G19, G20 inches, tools T, spindle S, ( ) comments |
+|Weber DXR |`.dxr` |`XE=[v*P1]`, layer marker `V.E.GLOBAL[27]`, subprograms, temperature variables; checks the file rules of the Weber control |
+|HP-GL / HP-GL/2 |`.plt .hpgl .hpg .hgl` |PU PD PA PR, CI AA AR EA ER, pens SP; plotters, cutters, lasers |
+|Zünd HP-GL (3D milling) |`.plt` |MW x,y,z in 1/100 mm, router bit XX351, spindle XX150 |
+|KUKA KRL |`.src` |LIN, CIRC, PTP with coordinates, `_REL`, `$VEL.CP` |
+|ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
+|Universal Robots |`.script .urscript` |movel, movep, movec, movej with `p[…]` and pose variables |
+|APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+
+9
+
+format families print, milling, plotter, robot
+
+30
+
+file extensions one app for all of them
+
+0.2 s
+
+for 220,000 moves read time, measured on an M-series Mac
+
+## What it checks.
+
+Shown in red at the top of the preview, before the file goes to the machine.
+- NaN values coordinates that are not numbers
+- Below Z 0 print moves below the bed
+- No extrusion a print program that extrudes nothing
+- Missing points robot targets that live only in the .dat file
+- Weber rules name at most 45 characters, only A–Z 0–9 _ -, Windows line ends, plain ASCII
+
+## Questions
+
+**What does it cost?**
+
+Nothing. Toolpath Preview is open source under the MIT licence.
+
+**The space bar shows only text.**
+
+The app has to be in Applications and opened once. If that does not help: System Settings > General > Login Items & Extensions > Quick Look, switch on Toolpath Preview. Or run `qlmanage -r` in Terminal.
+
+**Does the app send my files anywhere?**
+
+No. The app and its preview run in the macOS sandbox, may read only the file you look at, and have no network access.
+
+**A .mod file is music, not ABB.**
+
+Then the preview steps aside and macOS shows what it would show anyway.
+
+**Is the time right?**
+
+If the file header carries a time, it is shown and marked “file”. Otherwise it is an estimate from length and feed, without acceleration, so rather too short.
+
+**Is there a Windows version?**
+
+No, macOS 13 and later only.
+
+Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
+
+Version 1.0.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
+

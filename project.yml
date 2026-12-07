@@ -1,0 +1,131 @@
+name: ToolpathPreview
+options:
+  bundleIdPrefix: de.parametricsolutions.toolpathpreview
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ARCHS: "arm64 x86_64"
+    ONLY_ACTIVE_ARCH: NO
+    DEVELOPMENT_TEAM: ""
+targets:
+  ToolpathPreview:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: "Toolpath Preview"
+        PRODUCT_BUNDLE_IDENTIFIER: de.parametricsolutions.toolpathpreview
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Toolpath Preview
+        CFBundleIconFile: AppIcon
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHumanReadableCopyright: "parametricsolutions · MIT licence"
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.gcode
+            UTTypeDescription: G-code program
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [gcode, gco, g, gc, ngc, nc, nc1, tap, cnc, mpf, spf, eia, din, ncc]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.dxr
+            UTTypeDescription: Weber DXR program
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [dxr]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.hpgl
+            UTTypeDescription: HP-GL plot file
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [plt, hpgl, hpg, hgl]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.krl
+            UTTypeDescription: KUKA KRL program
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [src]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.rapid
+            UTTypeDescription: ABB RAPID module
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [mod, modx, prg]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.urscript
+            UTTypeDescription: URScript program
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [script, urscript]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.apt
+            UTTypeDescription: APT / CL data
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [cls, apt, aptsource, cl, cldata]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Machine program
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, public.plain-text]
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+    dependencies:
+      - target: ToolpathQuickLook
+      - target: ToolpathThumbnail
+  ToolpathQuickLook:
+    type: app-extension
+    platform: macOS
+    sources: [Preview, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: ToolpathQuickLook
+        PRODUCT_BUNDLE_IDENTIFIER: de.parametricsolutions.toolpathpreview.quicklook
+    info:
+      path: Preview/Info.plist
+      properties:
+        CFBundleDisplayName: Toolpath Preview
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewViewController
+          NSExtensionAttributes:
+            QLIsDataBasedPreview: false
+            QLSupportsSearchableItems: false
+            QLSupportedContentTypes: &types [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod]
+    entitlements:
+      path: Preview/Preview.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+  ToolpathThumbnail:
+    type: app-extension
+    platform: macOS
+    sources: [Thumbnail, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: ToolpathThumbnail
+        PRODUCT_BUNDLE_IDENTIFIER: de.parametricsolutions.toolpathpreview.thumbnail
+    info:
+      path: Thumbnail/Info.plist
+      properties:
+        CFBundleDisplayName: Toolpath Thumbnail
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.thumbnail
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ThumbnailProvider
+          NSExtensionAttributes:
+            QLThumbnailMinimumDimension: 0
+            QLSupportedContentTypes: *types
+    entitlements:
+      path: Thumbnail/Thumbnail.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true

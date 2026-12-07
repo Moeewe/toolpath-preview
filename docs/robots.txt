@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moeewe.github.io/toolpath-preview/sitemap.xml

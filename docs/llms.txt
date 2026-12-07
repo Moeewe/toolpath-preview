@@ -1,0 +1,15 @@
+# Toolpath Preview
+
+> Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) auf dem Mac als 3D-Pfad in der Finder-Übersicht. Kostenlos, MIT-Lizenz.
+
+## Seiten (Deutsch)
+
+- [Toolpath Preview: Maschinencode im Finder ansehen](https://moeewe.github.io/toolpath-preview/): G-Code, HP-GL, KUKA, ABB, UR und Weber DXR als 3D-Pfad in der Finder-Übersicht. Kostenlos für macOS.
+
+## Pages (English)
+
+- [Toolpath Preview: machine code in Quick Look](https://moeewe.github.io/toolpath-preview/en/): G-code, HP-GL, KUKA, ABB, UR and Weber DXR as 3D paths in macOS Quick Look. Free for the Mac.
+
+## Optional
+
+- [llms-full.txt](https://moeewe.github.io/toolpath-preview/llms-full.txt): the text of every page in one file

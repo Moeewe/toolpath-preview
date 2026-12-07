@@ -1,0 +1,65 @@
+# Toolpath Preview
+
+**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Finder icons show the path, too.
+
+Website: https://moeewe.github.io/toolpath-preview/ · [Deutsch](README.de.md)
+
+![Toolpath Preview showing a 3D printer G-code](site/assets/en-vase.jpg)
+
+## Install
+
+1. Download `Toolpath-Preview.zip` from [Releases](https://github.com/Moeewe/toolpath-preview/releases/latest) and open it.
+2. Drag **Toolpath Preview** into Applications.
+3. Open it once. macOS registers the preview then.
+4. Select a file in Finder and press the space bar.
+
+Needs macOS 13 or later, Apple silicon or Intel. If the space bar still shows text: System Settings › General › Login Items & Extensions › Quick Look, switch on Toolpath Preview, or run `qlmanage -r`.
+
+## Formats
+
+| Format | Extensions | Understood |
+|---|---|---|
+| G-code, 3D printing | `.gcode .gco .g` | extrusion (M82/M83/G92), layers from `;LAYER` comments (Cura, PrusaSlicer, Bambu Studio, Orca), temperatures, time from the header |
+| G-code, milling and laser | `.nc .ngc .tap .cnc .mpf .spf .eia .din .gc .nc1 .ncc` | G0 rapids, G1–G3 cuts, arcs with I J K or R in G17/G18/G19, G20 inches, T tools, S spindle, `( )` comments |
+| Weber DXR | `.dxr` | `XE=[v*P1]`, layer marker `V.E.GLOBAL[27]`, subprograms, temperature variables, the file rules of the Weber control |
+| HP-GL / HP-GL/2 | `.plt .hpgl .hpg .hgl` | PU PD PA PR, CI AA AR EA ER, SP pens |
+| Zünd HP-GL (3D milling) | `.plt` | MW x,y,z in 1/100 mm, XX351 router bit, XX150 spindle |
+| KUKA KRL | `.src` | LIN, CIRC, PTP with coordinates, `_REL`, `$VEL.CP` |
+| ABB RAPID | `.mod .modx .prg` | MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
+| Universal Robots | `.script .urscript` | movel, movep, movec, movej with `p[…]` and pose variables |
+| APT / CL data | `.cls .apt .aptsource .cl .cldata` | GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+
+Files without any extrusion count as milling programs (G1–G3 cut, G0 travels); the slider then walks through the program instead of the layers. Robot linear and circular moves count as working moves, joint moves as travel. Moves to points that are not in the file (KUKA `.dat` points, joint targets) are counted and reported, not drawn.
+
+Not included yet: Heidenhain conversational, Fanuc TP, binary G-code (`.bgcode`), 3MF. Issues and pull requests welcome.
+
+## Checks
+
+Shown in red at the top of the preview: NaN values, print moves below Z 0, print programs that extrude nothing, robot targets that are missing from the file, and for `.dxr` the rules of the Weber control (name ≤ 45 characters, only `A–Z 0–9 _ -`, CR LF line ends, plain ASCII).
+
+## Privacy
+
+The app and both extensions run in the macOS App Sandbox with read access only to the file you look at, and no network entitlement.
+
+## Build
+
+Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```bash
+./build.sh                 # build, install into ~/Applications, register Quick Look
+tools/render.sh out samples/*   # render files to PNG with the same drawing code (tests)
+python3 tools/make_samples.py   # rewrite the sample files
+SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=… ./release.sh   # signed, notarised ZIP
+```
+
+| Folder | |
+|---|---|
+| `Shared/` | `Toolpath` (model, layers, sizes), one reader per format family, `Renderer` (Core Graphics), `ViewerView` |
+| `Preview/`, `Thumbnail/` | the two Quick Look extensions |
+| `App/` | the app (opens files, carries the extensions) |
+| `samples/` | one made-up file per format |
+| `site/` | the website, built into `docs/` for GitHub Pages |
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). By [parametricsolutions](https://parametricsolutions.de/), the makers of LARGER.slicer.
