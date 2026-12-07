@@ -125,6 +125,7 @@ def FAQ(L):
         return [
             ("Was kostet es?", "Nichts. Toolpath Preview ist quelloffen unter der MIT-Lizenz."),
             ("Die Leertaste zeigt nur Text.", "Das Programm muss in „Programme“ liegen und einmal geöffnet worden sein. Hilft das nicht: Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look, dort Toolpath Preview einschalten. Oder im Terminal <code>qlmanage -r</code> ausführen."),
+            ("macOS warnt beim ersten Öffnen.", "Dann Systemeinstellungen > Datenschutz & Sicherheit öffnen und bei Toolpath Preview „Dennoch öffnen“ wählen. Das ist nur einmal nötig."),
             ("Liest die App meine Dateien irgendwohin?", "Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff."),
             ("Eine .mod-Datei ist Musik, keine ABB-Datei.", "Dann gibt die Vorschau ab und macOS zeigt, was es sonst zeigt."),
             ("Stimmt die angezeigte Zeit?", "Steht eine Zeit im Dateikopf, wird sie gezeigt und als „Datei“ markiert. Sonst ist es eine Schätzung aus Weg und Vorschub, ohne Beschleunigung, also eher zu kurz."),
@@ -133,6 +134,7 @@ def FAQ(L):
     return [
         ("What does it cost?", "Nothing. Toolpath Preview is open source under the MIT licence."),
         ("The space bar shows only text.", "The app has to be in Applications and opened once. If that does not help: System Settings > General > Login Items & Extensions > Quick Look, switch on Toolpath Preview. Or run <code>qlmanage -r</code> in Terminal."),
+        ("macOS warns on first launch.", "Open System Settings > Privacy & Security and choose “Open Anyway” for Toolpath Preview. You only need to do this once."),
         ("Does the app send my files anywhere?", "No. The app and its preview run in the macOS sandbox, may read only the file you look at, and have no network access."),
         ("A .mod file is music, not ABB.", "Then the preview steps aside and macOS shows what it would show anyway."),
         ("Is the time right?", "If the file header carries a time, it is shown and marked “file”. Otherwise it is an estimate from length and feed, without acceleration, so rather too short."),

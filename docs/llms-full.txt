@@ -94,6 +94,10 @@ Nichts. Toolpath Preview ist quelloffen unter der MIT-Lizenz.
 
 Das Programm muss in „Programme“ liegen und einmal geöffnet worden sein. Hilft das nicht: Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look, dort Toolpath Preview einschalten. Oder im Terminal `qlmanage -r` ausführen.
 
+**macOS warnt beim ersten Öffnen.**
+
+Dann Systemeinstellungen > Datenschutz & Sicherheit öffnen und bei Toolpath Preview „Dennoch öffnen“ wählen. Das ist nur einmal nötig.
+
 **Liest die App meine Dateien irgendwohin?**
 
 Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff.
@@ -207,6 +211,10 @@ Nothing. Toolpath Preview is open source under the MIT licence.
 **The space bar shows only text.**
 
 The app has to be in Applications and opened once. If that does not help: System Settings > General > Login Items & Extensions > Quick Look, switch on Toolpath Preview. Or run `qlmanage -r` in Terminal.
+
+**macOS warns on first launch.**
+
+Open System Settings > Privacy & Security and choose “Open Anyway” for Toolpath Preview. You only need to do this once.
 
 **Does the app send my files anywhere?**
 
