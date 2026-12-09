@@ -1,6 +1,6 @@
 """Page and project card for parametricsolutions.de (pasted by Moritz, nothing is uploaded from here).
 
-    python3 ~/Projekte/website-system/build.py site --check     (writes docs/ and docs/wordpress/home.html)
+    python3 <website-system>/build.py site --check     (writes docs/ and docs/wordpress/home.html)
     python3 parametricsolutions/make.py                           (this folder: page, card, images to upload)
 
 Writes

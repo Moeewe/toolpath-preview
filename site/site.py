@@ -1,6 +1,6 @@
-"""Website of Toolpath Preview (GitHub Pages). Built with ~/Projekte/website-system:
+"""Website of Toolpath Preview (GitHub Pages). Built with the website-system generator (a separate tool):
 
-    python3 ~/Projekte/website-system/build.py site --check     (output in ../docs)
+    python3 <website-system>/build.py site --check     (output in ../docs)
 
 Facts on this page come from the code (Shared/*Reader.swift) and from measurements noted beside them.
 """

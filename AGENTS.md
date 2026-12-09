@@ -1,8 +1,6 @@
 # Toolpath Preview
 
-macOS-Quick-Look-Erweiterung, die Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad zeigt. Öffentlich, MIT. Entstanden aus `tools/dxr-viewer-macos` in LARGER.slicer.
-
-Gilt: **ps-methode** (`~/Projekte/ps-methode`). Zuerst `~/Projekte/ps-methode/KI-EINSTIEG.md` lesen.
+macOS-Quick-Look-Erweiterung, die Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad zeigt. Öffentlich, MIT.
 
 ## Aufbau
 - `Shared/Toolpath.swift` – Modell; Leser rufen nur `add`, `marker`; `finish` rechnet Layer, Maße, Längen für alle Formate gleich.
@@ -11,7 +9,7 @@ Gilt: **ps-methode** (`~/Projekte/ps-methode`). Zuerst `~/Projekte/ps-methode/KI
 - Updates und Nachrichten: `App/Updates.swift` liest `status.json` von parametricsolutions.de (`server/README.md`), aus bis zum Ja im Willkommensfenster; nur die App hat `network.client`, die Erweiterungen nie. Formate vom Server (`Server Formats/`) kommen nach eingebauten und eigenen. Hochladen macht Moritz, Nachrichten erst nach seinem OK (`G-10`).
 - Leicht und schnell bleiben (Moritz, 09.12.2026): keine schweren Abhängigkeiten, Zeichenzeiten nach Änderungen messen.
 - Prüfen ohne Sandbox: `tools/render.sh <out> <dateien>` (gleicher Zeichencode wie App und Vorschau).
-- Webseite: `site/` mit `~/Projekte/website-system`, Ausgabe `docs/` (GitHub Pages).
+- Webseite: `site/` mit dem Website-Generator (eigenes, nicht öffentliches Werkzeug), Ausgabe `docs/` (GitHub Pages).
 - Seite und Projektkarte für parametricsolutions.de: nach dem Bauen `python3 parametricsolutions/make.py` (holt `docs/wordpress/home.html`, Bilder mit Präfix nach `parametricsolutions/uploads/`). Einfügen und Hochladen in WordPress macht Moritz (`G-10`).
 - Release: `release.sh` mit `SIGN_IDENTITY` (Developer ID, Hash nehmen: zwei gleichnamige Zertifikate) und `NOTARY_PROFILE` → `dist/Toolpath-Preview.dmg` und `.zip`.
 
