@@ -1,14 +1,14 @@
 # Toolpath Preview
 
-> Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) auf dem Mac als 3D-Pfad in der Finder-Übersicht. Kostenlos, MIT-Lizenz.
+> Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad, Rhino-Modelle (.3dm) schattiert und Grasshopper-Definitionen (.gh, .ghx) als Leinwand in der Finder-Übersicht des Mac, ohne dass Rhino laufen muss. Kostenlos, MIT-Lizenz.
 
 ## Seiten (Deutsch)
 
-- [Toolpath Preview: Maschinencode im Finder ansehen](https://moeewe.github.io/toolpath-preview/): G-Code, HP-GL, KUKA, ABB, UR und Weber DXR als 3D-Pfad in der Finder-Übersicht. Kostenlos für macOS.
+- [Toolpath Preview: G-Code, Rhino und Grasshopper im Finder ansehen](https://moeewe.github.io/toolpath-preview/): G-Code, HP-GL, KUKA, ABB, UR und Weber DXR als 3D-Pfad, Rhino .3dm und Grasshopper .gh in der Finder-Übersicht. Kostenlos für macOS.
 
 ## Pages (English)
 
-- [Toolpath Preview: machine code in Quick Look](https://moeewe.github.io/toolpath-preview/en/): G-code, HP-GL, KUKA, ABB, UR and Weber DXR as 3D paths in macOS Quick Look. Free for the Mac.
+- [Toolpath Preview: G-code, Rhino and Grasshopper in Quick Look](https://moeewe.github.io/toolpath-preview/en/): G-code, HP-GL, KUKA, ABB, UR and Weber DXR as 3D paths, Rhino .3dm and Grasshopper .gh in macOS Quick Look. Free for the Mac.
 
 ## Optional
 

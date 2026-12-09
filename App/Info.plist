@@ -25,6 +25,9 @@
 				<string>de.parametricsolutions.toolpath.urscript</string>
 				<string>de.parametricsolutions.toolpath.apt</string>
 				<string>de.parametricsolutions.larger.dxr</string>
+				<string>com.mcneel.rhinoceros.3dm</string>
+				<string>com.mcneel.rhinoceros.gh</string>
+				<string>com.mcneel.rhinoceros.ghx</string>
 				<string>public.plain-text</string>
 			</array>
 		</dict>
@@ -169,6 +172,58 @@
 				<array>
 					<string>script</string>
 					<string>urscript</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.3d-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Rhino 3D model</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.mcneel.rhinoceros.3dm</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>3dm</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Grasshopper definition</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.mcneel.rhinoceros.gh</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>gh</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.xml</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Grasshopper definition (XML)</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.mcneel.rhinoceros.ghx</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>ghx</string>
 				</array>
 			</dict>
 		</dict>

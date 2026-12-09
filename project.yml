@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     ENABLE_HARDENED_RUNTIME: YES
@@ -64,6 +64,21 @@ targets:
             UTTypeConformsTo: [public.plain-text]
             UTTypeTagSpecification:
               public.filename-extension: [script, urscript]
+          - UTTypeIdentifier: com.mcneel.rhinoceros.3dm
+            UTTypeDescription: Rhino 3D model
+            UTTypeConformsTo: [public.data, public.3d-content]
+            UTTypeTagSpecification:
+              public.filename-extension: [3dm]
+          - UTTypeIdentifier: com.mcneel.rhinoceros.gh
+            UTTypeDescription: Grasshopper definition
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [gh]
+          - UTTypeIdentifier: com.mcneel.rhinoceros.ghx
+            UTTypeDescription: Grasshopper definition (XML)
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification:
+              public.filename-extension: [ghx]
           - UTTypeIdentifier: de.parametricsolutions.toolpath.apt
             UTTypeDescription: APT / CL data
             UTTypeConformsTo: [public.plain-text]
@@ -73,7 +88,7 @@ targets:
           - CFBundleTypeName: Machine program
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
-            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, public.plain-text]
+            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, public.plain-text]
     entitlements:
       path: App/App.entitlements
       properties:
@@ -100,7 +115,7 @@ targets:
           NSExtensionAttributes:
             QLIsDataBasedPreview: false
             QLSupportsSearchableItems: false
-            QLSupportedContentTypes: &types [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod]
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx]
     entitlements:
       path: Preview/Preview.entitlements
       properties:
@@ -123,7 +138,8 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ThumbnailProvider
           NSExtensionAttributes:
             QLThumbnailMinimumDimension: 0
-            QLSupportedContentTypes: *types
+            # Rhino models keep the icons Rhino draws; Grasshopper files get their canvas
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx]
     entitlements:
       path: Thumbnail/Thumbnail.entitlements
       properties:

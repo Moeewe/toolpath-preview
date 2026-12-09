@@ -7,7 +7,7 @@ Language: de
 
 # Maschinencode ansehen, bevor die Maschine ihn liest.
 
-Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Kostenlos für den Mac.
+Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Kostenlos für den Mac.
 
 Für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) Formate ansehen
 - Kostenlos, MIT-Lizenz
@@ -39,7 +39,7 @@ Im Finder eine Datei wählen und die Leertaste drücken.
 
 ## Drucken, Fräsen, Plotten, Roboter.
 
-Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen durch die Layer. T oben, F vorne, I schräg.
+Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen durch die Layer. T oben, F vorne, I schräg, C zentriert.
 
 [Vorschau eines G-Codes für einen 3D-Drucker: gewellte Vase, Layer blau bis rot]
 
@@ -48,6 +48,14 @@ Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen
 [Vorschau eines KUKA-Programms mit LIN- und CIRC-Bewegungen]
 
 [Vorschau einer Zünd-PLT-Datei: 3D-Relief in Zeilen gefräst]
+
+## Rhino und Grasshopper, ohne Rhino.
+
+Ein .3dm erscheint schattiert mit Kanten, in Layer- und Objektfarben. Eine .gh- oder .ghx-Datei zeigt ihre Leinwand: Komponenten, Verbindungen, Gruppen, Panels und welche Plug-ins sie braucht. Ist das Modell aus dem Bild gerutscht, holt Zentrieren oder die Taste C es zurück.
+
+[Vorschau einer Rhino-Datei: Vase, Kugel und Zylinder schattiert, eine Netzfläche, Kurven, auf einer Platte]
+
+[Vorschau einer Grasshopper-Definition: Komponenten mit Ein- und Ausgängen, Verbindungen, Gruppe und Panels]
 
 ## Was gelesen wird.
 
@@ -62,12 +70,14 @@ Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsc
 |ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, benannte robtargets, `Offs()` |
 |Universal Robots |`.script .urscript` |movel, movep, movec, movej mit `p[…]` und Posen-Variablen |
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+|Rhino-Modell |`.3dm` |Rhino 5 bis 9: Kurven, Flächenverbände schattiert mit Kanten, Extrusionen, Netze, Flächen, Punkte, Blöcke; Layer- und Objektfarben, ausgeblendete Objekte |
+|Grasshopper |`.gh .ghx` |die Leinwand wie gespeichert: Komponenten, Verbindungen, Gruppen, Panels, Slider, Notizen, nötige Plug-ins |
 
-9
+11
 
-Formatfamilien Druck, Fräsen, Plotter, Roboter
+Formatfamilien Druck, Fräsen, Plotter, Roboter, Rhino, Grasshopper
 
-30
+33
 
 Dateiendungen eine App für alle
 
@@ -110,13 +120,21 @@ Dann gibt die Vorschau ab und macOS zeigt, was es sonst zeigt.
 
 Steht eine Zeit im Dateikopf, wird sie gezeigt und als „Datei“ markiert. Sonst ist es eine Schätzung aus Weg und Vorschub, ohne Beschleunigung, also eher zu kurz.
 
+**Muss Rhino installiert sein?**
+
+Nein. Toolpath Preview liest .3dm, .gh und .ghx selbst. Gezeigt werden die gespeicherten Render-Netze; Flächenverbände ohne Render-Netz erscheinen als Kanten.
+
+**Bei .3dm kommt Rhinos eigene Vorschau.**
+
+Rhino bringt eine eigene Quick-Look-Erweiterung mit. Welche gewinnt, entscheidet macOS. In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look lässt sich die von Rhino ausschalten.
+
 **Gibt es das für Windows?**
 
 Nein, nur für macOS 13 und neuer.
 
 Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
 
-Version 1.0.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.1.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
 
 ---
 
@@ -125,7 +143,7 @@ Language: en
 
 # See machine code before the machine reads it.
 
-Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Free for the Mac.
+Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Free for the Mac.
 
 Download for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) See the formats
 - Free, MIT licence
@@ -157,7 +175,7 @@ Select a file in Finder and press the space bar.
 
 ## Printing, milling, plotting, robots.
 
-Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the layers. T top, F front, I iso.
+Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the layers. T top, F front, I iso, C centres.
 
 [Preview of 3D printer G-code: a wavy vase, layers blue to red]
 
@@ -166,6 +184,14 @@ Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the l
 [Preview of a KUKA program with LIN and CIRC moves]
 
 [Preview of a Zünd PLT file: a 3D relief milled in lines]
+
+## Rhino and Grasshopper, without Rhino.
+
+A .3dm shows up shaded with edges, in layer and object colours. A .gh or .ghx file shows its canvas: components, wires, groups, panels and which plug-ins it needs. If the model slid out of view, Centre or the C key brings it back.
+
+[Preview of a Rhino file: vase, sphere and cylinder shaded, a mesh, curves, on a plate]
+
+[Preview of a Grasshopper definition: components with inputs and outputs, wires, a group and panels]
 
 ## What it reads.
 
@@ -180,12 +206,14 @@ Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF.
 |ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
 |Universal Robots |`.script .urscript` |movel, movep, movec, movej with `p[…]` and pose variables |
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+|Rhino model |`.3dm` |Rhino 5 to 9: curves, polysurfaces shaded with edges, extrusions, meshes, surfaces, points, blocks; layer and object colours, hidden objects |
+|Grasshopper |`.gh .ghx` |the canvas as saved: components, wires, groups, panels, sliders, notes, plug-ins needed |
 
-9
+11
 
-format families print, milling, plotter, robot
+format families print, milling, plotter, robot, Rhino, Grasshopper
 
-30
+33
 
 file extensions one app for all of them
 
@@ -228,11 +256,19 @@ Then the preview steps aside and macOS shows what it would show anyway.
 
 If the file header carries a time, it is shown and marked “file”. Otherwise it is an estimate from length and feed, without acceleration, so rather too short.
 
+**Does Rhino have to be installed?**
+
+No. Toolpath Preview reads .3dm, .gh and .ghx on its own. It shows the saved render meshes; polysurfaces without a render mesh appear as edges.
+
+**For .3dm I get Rhino's own preview.**
+
+Rhino brings its own Quick Look extension. macOS decides which one wins. You can switch Rhino's off in System Settings > General > Login Items & Extensions > Quick Look.
+
 **Is there a Windows version?**
 
 No, macOS 13 and later only.
 
 Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
 
-Version 1.0.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.1.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
 

@@ -76,10 +76,11 @@ enum Renderer {
         let center: SIMD3<Double>
         let origin: CGPoint
 
-        init(_ p: Toolpath, _ cam: Camera, _ rect: CGRect) {
+        init(_ p: Toolpath, _ cam: Camera, _ rect: CGRect) { self.init(lo: p.minP, hi: p.maxP, cam, rect) }
+
+        init(lo l: SIMD3<Float>, hi h: SIMD3<Float>, _ cam: Camera, _ rect: CGRect) {
             cosY = cos(cam.yaw); sinY = sin(cam.yaw); cosP = cos(cam.pitch); sinP = sin(cam.pitch)
-            let lo = SIMD3<Double>(Double(p.minP.x), Double(p.minP.y), Double(p.minP.z))
-            let hi = SIMD3<Double>(Double(p.maxP.x), Double(p.maxP.y), Double(p.maxP.z))
+            let lo = SIMD3<Double>(l), hi = SIMD3<Double>(h)
             center = (lo + hi) / 2
             // fit the box as seen from this camera
             var minX = Double.greatestFiniteMagnitude, maxX = -minX, minY = minX, maxY = -minX
@@ -112,7 +113,7 @@ enum Renderer {
         ctx.setLineCap(.round)
         ctx.setLineJoin(.round)
 
-        if o.grid { drawGrid(p, ctx, proj, dark: o.dark) }
+        if o.grid { drawGrid(lo: p.minP, hi: p.maxP, ctx, proj, dark: o.dark) }
 
         let lastLayer = max(p.layerCount - 1, 0)
         let upTo = min(o.upToLayer, lastLayer)
@@ -167,15 +168,15 @@ enum Renderer {
     }
 
     private static func niceStep(_ span: Double) -> Double {
-        for s in [5.0, 10, 20, 25, 50, 100, 200, 250, 500, 1000] where span / s <= 12 { return s }
-        return 2000
+        for s in [0.1, 0.2, 0.5, 1, 2, 5.0, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000] where span / s <= 12 { return s }
+        return pow(10, (log10(span / 12)).rounded(.up))
     }
 
-    private static func drawGrid(_ p: Toolpath, _ ctx: CGContext, _ proj: Projection, dark: Bool) {
-        let pad = max(p.maxP.x - p.minP.x, p.maxP.y - p.minP.y) * 0.08 + 5
-        let x0 = Double(p.minP.x - pad), x1 = Double(p.maxP.x + pad)
-        let y0 = Double(p.minP.y - pad), y1 = Double(p.maxP.y + pad)
-        let z = p.minP.z
+    static func drawGrid(lo minP: SIMD3<Float>, hi maxP: SIMD3<Float>, _ ctx: CGContext, _ proj: Projection, dark: Bool) {
+        let pad = max(maxP.x - minP.x, maxP.y - minP.y) * 0.08 + 5
+        let x0 = Double(minP.x - pad), x1 = Double(maxP.x + pad)
+        let y0 = Double(minP.y - pad), y1 = Double(maxP.y + pad)
+        let z = minP.z
         let step = niceStep(max(x1 - x0, y1 - y0))
         let path = CGMutablePath()
         var x = (x0 / step).rounded(.up) * step
@@ -192,7 +193,7 @@ enum Renderer {
         ctx.strokePath()
         // footprint of the part
         let f = CGMutablePath()
-        let c = [SIMD3(p.minP.x, p.minP.y, z), SIMD3(p.maxP.x, p.minP.y, z), SIMD3(p.maxP.x, p.maxP.y, z), SIMD3(p.minP.x, p.maxP.y, z)]
+        let c = [SIMD3(minP.x, minP.y, z), SIMD3(maxP.x, minP.y, z), SIMD3(maxP.x, maxP.y, z), SIMD3(minP.x, maxP.y, z)]
         f.addLines(between: c.map { proj.point($0) }); f.closeSubpath()
         ctx.addPath(f)
         ctx.setStrokeColor(dark ? CGColor(gray: 1, alpha: 0.25) : CGColor(gray: 0, alpha: 0.22))

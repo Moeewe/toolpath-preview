@@ -39,8 +39,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSDocumentController.shared.noteNewRecentDocumentURL(url)
         DispatchQueue.global(qos: .userInitiated).async {
             do {
-                let p = try Toolpath.load(url: url)
-                DispatchQueue.main.async { viewer.program = p; w.makeFirstResponder(viewer.canvas) }
+                let d = try Document.load(url: url)
+                DispatchQueue.main.async { viewer.document = d; w.makeFirstResponder(viewer.canvas) }
             } catch {
                 DispatchQueue.main.async { viewer.canvas.message = error.localizedDescription }
             }
@@ -58,8 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         w.title = "Toolpath Preview"
         w.isReleasedWhenClosed = false
         let text = NSTextField(wrappingLabelWithString: Lang.t(
-            "Open a machine program: G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL (File > Open, or drag it onto this app).\n\nIn Finder: select the file and press the space bar for a preview. The file icons show the path. Nothing else to set up: this app only has to be in Applications and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys for the layers (or the program steps), T top, F front, I iso, double click resets.",
-            "Öffne ein Maschinenprogramm: G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL (Ablage > Öffnen oder auf dieses Programm ziehen).\n\nIm Finder: Datei auswählen und Leertaste drücken, dann kommt die Vorschau. Die Dateisymbole zeigen den Pfad. Sonst ist nichts einzurichten: das Programm muss nur in „Programme“ liegen und einmal geöffnet sein.\n\nIn der Vorschau und hier: ziehen dreht, mit Wahltaste verschieben, scrollen zoomt, Pfeiltasten für die Layer (oder Programmschritte), T oben, F vorne, I schräg, Doppelklick setzt zurück."))
+            "Open a machine program (G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), a Rhino model (.3dm) or a Grasshopper file (.gh, .ghx): File > Open, or drag it onto this app.\n\nIn Finder: select the file and press the space bar for a preview. The file icons show the path. Nothing else to set up: this app only has to be in Applications and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys for the layers (or the program steps), T top, F front, I iso, C or the Centre button brings everything back into view, double click resets.",
+            "Öffne ein Maschinenprogramm (G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), ein Rhino-Modell (.3dm) oder eine Grasshopper-Datei (.gh, .ghx): Ablage > Öffnen oder auf dieses Programm ziehen.\n\nIm Finder: Datei auswählen und Leertaste drücken, dann kommt die Vorschau. Die Dateisymbole zeigen den Pfad. Sonst ist nichts einzurichten: das Programm muss nur in „Programme“ liegen und einmal geöffnet sein.\n\nIn der Vorschau und hier: ziehen dreht, mit Wahltaste verschieben, scrollen zoomt, Pfeiltasten für die Layer (oder Programmschritte), T oben, F vorne, I schräg, C oder der Knopf „Zentrieren“ holt alles wieder ins Bild, Doppelklick setzt zurück."))
         let button = NSButton(title: Lang.t("Open …", "Öffnen …"), target: self, action: #selector(openDocument(_:)))
         button.keyEquivalent = "\r"
         let stack = NSStackView(views: [text, button])

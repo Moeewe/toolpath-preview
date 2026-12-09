@@ -1,11 +1,12 @@
 import AppKit
 import QuickLookThumbnailing
 
-/// Finder icon of a machine program: the path seen from the side at an angle.
+/// Finder icon of a machine program (the path seen from the side at an angle) or a Grasshopper
+/// canvas. Rhino models keep the icon Rhino gives them.
 class ThumbnailProvider: QLThumbnailProvider {
     override func provideThumbnail(for request: QLFileThumbnailRequest, _ handler: @escaping (QLThumbnailReply?, Error?) -> Void) {
         do {
-            let p = try Toolpath.load(url: request.fileURL)
+            let d = try Document.load(url: request.fileURL)
             let side = min(request.maximumSize.width, request.maximumSize.height)
             let size = CGSize(width: side, height: side)
             let reply = QLThumbnailReply(contextSize: size) { ctx -> Bool in
@@ -13,7 +14,7 @@ class ThumbnailProvider: QLThumbnailProvider {
                 // draw into whatever the whole bitmap is in user space
                 let all = ctx.convertToUserSpace(CGRect(x: 0, y: 0, width: ctx.width, height: ctx.height))
                 ctx.translateBy(x: all.minX, y: all.minY)
-                Renderer.drawThumbnail(p, in: ctx, size: all.size)
+                Renderer.drawThumbnail(d, in: ctx, size: all.size)
                 return true
             }
             handler(reply, nil)

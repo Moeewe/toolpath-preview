@@ -37,6 +37,9 @@
 				<string>de.parametricsolutions.toolpath.apt</string>
 				<string>de.parametricsolutions.larger.dxr</string>
 				<string>org.videolan.mod</string>
+				<string>com.mcneel.rhinoceros.3dm</string>
+				<string>com.mcneel.rhinoceros.gh</string>
+				<string>com.mcneel.rhinoceros.ghx</string>
 			</array>
 			<key>QLSupportsSearchableItems</key>
 			<false/>

@@ -1,6 +1,6 @@
 # Toolpath Preview
 
-**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Finder icons show the path, too.
+**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Rhino `.3dm` models and Grasshopper `.gh` / `.ghx` canvases, too. Finder icons show the path, too.
 
 Website: https://moeewe.github.io/toolpath-preview/ · [Deutsch](README.de.md)
 
@@ -28,6 +28,10 @@ Needs macOS 13 or later, Apple silicon or Intel. If the space bar still shows te
 | ABB RAPID | `.mod .modx .prg` | MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
 | Universal Robots | `.script .urscript` | movel, movep, movec, movej with `p[…]` and pose variables |
 | APT / CL data | `.cls .apt .aptsource .cl .cldata` | GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+| Rhino model | `.3dm` (Rhino 5 to 9) | curves, polysurfaces (shaded from the render meshes Rhino saves, plus edges), extrusions, meshes, NURBS surfaces, points, point clouds, blocks; layer and object colours, hidden objects and layers |
+| Grasshopper | `.gh .ghx` | the canvas as saved: components with their inputs and outputs, parameters, wires, groups, panels, sliders, notes; plug-ins the file needs |
+
+Rhino and Grasshopper files are read without openNURBS or Rhino: the app stays small and needs nothing installed. Not drawn from `.3dm`: SubD, text, dimensions, hatches (listed in the preview). Polysurfaces saved with *Save small* have no render meshes: they show as edges. Grasshopper files are not solved, only drawn. Finder icons of `.3dm` files stay the ones Rhino makes; if Rhino's own Quick Look still answers the space bar for `.3dm`, switch it off under System Settings › General › Login Items & Extensions › Quick Look.
 
 Files without any extrusion count as milling programs (G1–G3 cut, G0 travels); the slider then walks through the program instead of the layers. Robot linear and circular moves count as working moves, joint moves as travel. Moves to points that are not in the file (KUKA `.dat` points, joint targets) are counted and reported, not drawn.
 

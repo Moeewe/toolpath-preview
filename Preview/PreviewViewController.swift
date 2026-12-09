@@ -1,7 +1,7 @@
 import Cocoa
 import Quartz
 
-/// Quick Look (space bar in Finder): the path of a .dxr file with layer slider.
+/// Quick Look (space bar in Finder): machine programs with layer slider, Rhino models, Grasshopper canvases.
 class PreviewViewController: NSViewController, QLPreviewingController {
     private let viewer = ViewerView(frame: NSRect(x: 0, y: 0, width: 960, height: 680))
 
@@ -13,8 +13,8 @@ class PreviewViewController: NSViewController, QLPreviewingController {
     func preparePreviewOfFile(at url: URL, completionHandler handler: @escaping (Error?) -> Void) {
         DispatchQueue.global(qos: .userInitiated).async {
             do {
-                let p = try Toolpath.load(url: url)
-                DispatchQueue.main.async { self.viewer.program = p; handler(nil) }
+                let d = try Document.load(url: url)
+                DispatchQueue.main.async { self.viewer.document = d; handler(nil) }
             } catch {
                 DispatchQueue.main.async { handler(error) }
             }

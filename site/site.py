@@ -6,7 +6,7 @@ Facts on this page come from the code (Shared/*Reader.swift) and from measuremen
 """
 from wsys import btn, hero, section, head, steps, stats, table, faq_html, callout, ticks
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 REPO = "https://github.com/Moeewe/toolpath-preview"
 DOWNLOAD = REPO + "/releases/latest/download/Toolpath-Preview.zip"
 
@@ -21,7 +21,8 @@ CONFIG = dict(
     assets=["assets/" + n for n in [
         "favicon.png", "icon.png", "icons.png",
         "de-vase.jpg", "de-pocket.jpg", "de-relief_zund.jpg", "de-robot_kuka.jpg", "de-robot_ur.jpg", "de-plot.jpg",
-        "en-vase.jpg", "en-pocket.jpg", "en-relief_zund.jpg", "en-robot_kuka.jpg", "en-robot_ur.jpg", "en-plot.jpg"]],
+        "en-vase.jpg", "en-pocket.jpg", "en-relief_zund.jpg", "en-robot_kuka.jpg", "en-robot_ur.jpg", "en-plot.jpg",
+        "de-rhino.jpg", "de-grasshopper.jpg", "en-rhino.jpg", "en-grasshopper.jpg"]],
     tokens=dict(light={"--accent": "#2a6bdc", "--accent-ink": "#1f56b5", "--accent-soft": "#dce8fb", "--on-accent": "#ffffff"},
                 dark={"--accent": "#6d9cf0", "--accent-ink": "#9dbcf5", "--accent-soft": "#16284a", "--on-accent": "#0b1424"}),
     nav=["home"],
@@ -38,8 +39,8 @@ CONFIG = dict(
         f'<li><a href="{REPO}/issues">{ctx.t("Fehler melden", "Report a problem")}</a></li></ul></div>'
         f'<div><b>parametricsolutions</b><ul><li><a href="https://parametricsolutions.de/">parametricsolutions.de</a></li></ul></div>'
         f'<div class="legal"><span>Version {VERSION}</span></div></div></footer>'),
-    llms=dict(summary={"de": "Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) auf dem Mac als 3D-Pfad in der Finder-Übersicht. Kostenlos, MIT-Lizenz.",
-                          "en": "Toolpath Preview shows machine programs (G-code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) as 3D paths in macOS Quick Look. Free, MIT licence."},
+    llms=dict(summary={"de": "Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad, Rhino-Modelle (.3dm) schattiert und Grasshopper-Definitionen (.gh, .ghx) als Leinwand in der Finder-Übersicht des Mac, ohne dass Rhino laufen muss. Kostenlos, MIT-Lizenz.",
+                          "en": "Toolpath Preview shows machine programs (G-code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) as 3D paths, Rhino models (.3dm) shaded and Grasshopper definitions (.gh, .ghx) as a canvas in macOS Quick Look, without Rhino running. Free, MIT licence."},
               section={"de": "Seiten (Deutsch)", "en": "Pages (English)"}),
     forbidden=[r"lorem ipsum", r"®"],
     extra_css=["tpp.css"],
@@ -47,8 +48,8 @@ CONFIG = dict(
 )
 
 
-def shot(ctx, L, name, alt):
-    return (f'<figure class="shot"><img src="{ctx.asset(L + "-" + name + ".jpg")}" alt="{alt}" width="1600" height="1029" loading="lazy">'
+def shot(ctx, L, name, alt, h=1029):
+    return (f'<figure class="shot"><img src="{ctx.asset(L + "-" + name + ".jpg")}" alt="{alt}" width="1600" height="{h}" loading="lazy">'
             f'</figure>')
 
 
@@ -73,11 +74,17 @@ def home(L, ctx):
         ("ABB RAPID", "<code>.mod .modx .prg</code>", t("MoveL, MoveC, MoveJ, benannte robtargets, <code>Offs()</code>", "MoveL, MoveC, MoveJ, named robtargets, <code>Offs()</code>")),
         ("Universal Robots", "<code>.script .urscript</code>", t("movel, movep, movec, movej mit <code>p[…]</code> und Posen-Variablen", "movel, movep, movec, movej with <code>p[…]</code> and pose variables")),
         ("APT / CL", "<code>.cls .apt .aptsource .cl .cldata</code>", t("GOTO, RAPID, FEDRAT, UNITS, LOADTL", "GOTO, RAPID, FEDRAT, UNITS, LOADTL")),
+        (t("Rhino-Modell", "Rhino model"), "<code>.3dm</code>",
+         t("Rhino 5 bis 9: Kurven, Flächenverbände schattiert mit Kanten, Extrusionen, Netze, Flächen, Punkte, Blöcke; Layer- und Objektfarben, ausgeblendete Objekte",
+           "Rhino 5 to 9: curves, polysurfaces shaded with edges, extrusions, meshes, surfaces, points, blocks; layer and object colours, hidden objects")),
+        ("Grasshopper", "<code>.gh .ghx</code>",
+         t("die Leinwand wie gespeichert: Komponenten, Verbindungen, Gruppen, Panels, Slider, Notizen, nötige Plug-ins",
+           "the canvas as saved: components, wires, groups, panels, sliders, notes, plug-ins needed")),
     ]
     return (
         hero([t("Maschinencode ansehen,", "See machine code"), t('<span class="hl">bevor</span> die Maschine ihn liest.', '<span class="hl">before</span> the machine reads it.')],
-             t("Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Kostenlos für den Mac.",
-               "Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Free for the Mac."),
+             t("Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Kostenlos für den Mac.",
+               "Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Free for the Mac."),
              [btn(DOWNLOAD, t("Für Mac laden", "Download for Mac"), solid=True), btn("#" + fmt_id, t("Formate ansehen", "See the formats"))],
              [t("Kostenlos, MIT-Lizenz", "Free, MIT licence"), t("macOS 13 oder neuer", "macOS 13 or later"), t("Apple Silicon und Intel", "Apple silicon and Intel"),
               t("Keine Netzverbindung", "No network access")],
@@ -91,20 +98,27 @@ def home(L, ctx):
                            (t("Einmal öffnen", "Open once"), t("Das Programm einmal starten. Dabei meldet macOS die Vorschau an.", "Start the app once. macOS registers the preview then.")),
                            (t("Leertaste", "Space bar"), t("Im Finder eine Datei wählen und die Leertaste drücken.", "Select a file in Finder and press the space bar."), True)], cols=4))
         + section(head(t("Drucken, Fräsen, Plotten, Roboter.", "Printing, milling, plotting, robots."),
-                       t("Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen durch die Layer. T oben, F vorne, I schräg.",
-                         "Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the layers. T top, F front, I iso."))
+                       t("Ziehen dreht, Wahltaste und Ziehen verschiebt, Scrollen zoomt, Pfeiltasten gehen durch die Layer. T oben, F vorne, I schräg, C zentriert.",
+                         "Drag to turn, Option-drag to move, scroll to zoom, arrow keys step through the layers. T top, F front, I iso, C centres."))
                   + '<div class="shots">'
                   + shot(ctx, L, "vase", t("Vorschau eines G-Codes für einen 3D-Drucker: gewellte Vase, Layer blau bis rot", "Preview of 3D printer G-code: a wavy vase, layers blue to red"))
                   + shot(ctx, L, "pocket", t("Vorschau eines Fräsprogramms: Planfräsen, runde Tasche mit Bögen, Nut", "Preview of a milling program: facing, a round pocket with arcs, a slot"))
                   + shot(ctx, L, "robot_kuka", t("Vorschau eines KUKA-Programms mit LIN- und CIRC-Bewegungen", "Preview of a KUKA program with LIN and CIRC moves"))
                   + shot(ctx, L, "relief_zund", t("Vorschau einer Zünd-PLT-Datei: 3D-Relief in Zeilen gefräst", "Preview of a Zünd PLT file: a 3D relief milled in lines"))
                   + '</div>', band=True)
+        + section(head(t("Rhino und Grasshopper, ohne Rhino.", "Rhino and Grasshopper, without Rhino."),
+                       t("Ein .3dm erscheint schattiert mit Kanten, in Layer- und Objektfarben. Eine .gh- oder .ghx-Datei zeigt ihre Leinwand: Komponenten, Verbindungen, Gruppen, Panels und welche Plug-ins sie braucht. Ist das Modell aus dem Bild gerutscht, holt <b>Zentrieren</b> oder die Taste C es zurück.",
+                         "A .3dm shows up shaded with edges, in layer and object colours. A .gh or .ghx file shows its canvas: components, wires, groups, panels and which plug-ins it needs. If the model slid out of view, <b>Centre</b> or the C key brings it back."), id="rhino")
+                  + '<div class="shots">'
+                  + shot(ctx, L, "rhino", t("Vorschau einer Rhino-Datei: Vase, Kugel und Zylinder schattiert, eine Netzfläche, Kurven, auf einer Platte", "Preview of a Rhino file: vase, sphere and cylinder shaded, a mesh, curves, on a plate"), 1028)
+                  + shot(ctx, L, "grasshopper", t("Vorschau einer Grasshopper-Definition: Komponenten mit Ein- und Ausgängen, Verbindungen, Gruppe und Panels", "Preview of a Grasshopper definition: components with inputs and outputs, wires, a group and panels"), 1028)
+                  + '</div>')
         + section(head(t("Was gelesen wird.", "What it reads."), id=fmt_id)
                   + table([t("Format", "Format"), t("Endungen", "Extensions"), t("Verstanden", "Understood")], rows,
                           caption=t("Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsche gern als Issue auf GitHub.",
                                     "Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF. Requests welcome as GitHub issues.")))
-        + section(stats([("9", t("Formatfamilien", "format families"), t("Druck, Fräsen, Plotter, Roboter", "print, milling, plotter, robot"), True),
-                         ("30", t("Dateiendungen", "file extensions"), t("eine App für alle", "one app for all of them")),
+        + section(stats([("11", t("Formatfamilien", "format families"), t("Druck, Fräsen, Plotter, Roboter, Rhino, Grasshopper", "print, milling, plotter, robot, Rhino, Grasshopper"), True),
+                         ("33", t("Dateiendungen", "file extensions"), t("eine App für alle", "one app for all of them")),
                          ("0,2 s", "für 220 000 Bewegungen", "Lesezeit, gemessen auf einem Mac mit M-Chip") if L == "de" else
                          ("0.2 s", "for 220,000 moves", "read time, measured on an M-series Mac")], cols=3), dark=True)
         + section(head(t("Was es prüft.", "What it checks."),
@@ -129,6 +143,8 @@ def FAQ(L):
             ("Liest die App meine Dateien irgendwohin?", "Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff."),
             ("Eine .mod-Datei ist Musik, keine ABB-Datei.", "Dann gibt die Vorschau ab und macOS zeigt, was es sonst zeigt."),
             ("Stimmt die angezeigte Zeit?", "Steht eine Zeit im Dateikopf, wird sie gezeigt und als „Datei“ markiert. Sonst ist es eine Schätzung aus Weg und Vorschub, ohne Beschleunigung, also eher zu kurz."),
+            ("Muss Rhino installiert sein?", "Nein. Toolpath Preview liest .3dm, .gh und .ghx selbst. Gezeigt werden die gespeicherten Render-Netze; Flächenverbände ohne Render-Netz erscheinen als Kanten."),
+            ("Bei .3dm kommt Rhinos eigene Vorschau.", "Rhino bringt eine eigene Quick-Look-Erweiterung mit. Welche gewinnt, entscheidet macOS. In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look lässt sich die von Rhino ausschalten."),
             ("Gibt es das für Windows?", "Nein, nur für macOS 13 und neuer."),
         ]
     return [
@@ -138,14 +154,16 @@ def FAQ(L):
         ("Does the app send my files anywhere?", "No. The app and its preview run in the macOS sandbox, may read only the file you look at, and have no network access."),
         ("A .mod file is music, not ABB.", "Then the preview steps aside and macOS shows what it would show anyway."),
         ("Is the time right?", "If the file header carries a time, it is shown and marked “file”. Otherwise it is an estimate from length and feed, without acceleration, so rather too short."),
+        ("Does Rhino have to be installed?", "No. Toolpath Preview reads .3dm, .gh and .ghx on its own. It shows the saved render meshes; polysurfaces without a render mesh appear as edges."),
+        ("For .3dm I get Rhino's own preview.", "Rhino brings its own Quick Look extension. macOS decides which one wins. You can switch Rhino's off in System Settings > General > Login Items & Extensions > Quick Look."),
         ("Is there a Windows version?", "No, macOS 13 and later only."),
     ]
 
 
 PAGES = [
     dict(id="home", slug={"de": "", "en": ""}, nav={"de": "Start", "en": "Home"},
-         title={"de": "Toolpath Preview: Maschinencode im Finder ansehen", "en": "Toolpath Preview: machine code in Quick Look"},
-         description={"de": "G-Code, HP-GL, KUKA, ABB, UR und Weber DXR als 3D-Pfad in der Finder-Übersicht. Kostenlos für macOS.",
-                      "en": "G-code, HP-GL, KUKA, ABB, UR and Weber DXR as 3D paths in macOS Quick Look. Free for the Mac."},
+         title={"de": "Toolpath Preview: G-Code, Rhino und Grasshopper im Finder ansehen", "en": "Toolpath Preview: G-code, Rhino and Grasshopper in Quick Look"},
+         description={"de": "G-Code, HP-GL, KUKA, ABB, UR und Weber DXR als 3D-Pfad, Rhino .3dm und Grasshopper .gh in der Finder-Übersicht. Kostenlos für macOS.",
+                      "en": "G-code, HP-GL, KUKA, ABB, UR and Weber DXR as 3D paths, Rhino .3dm and Grasshopper .gh in macOS Quick Look. Free for the Mac."},
          body=home, faq=FAQ),
 ]
