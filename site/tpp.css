@@ -18,3 +18,4 @@
 .fmt2 pre{margin:0}
 .fmtshots{align-items:start}
 .tpp :is(h1,h2,h3,h4){-webkit-hyphens:manual!important;hyphens:manual!important}
+@media (max-width:480px){.tpp .hero h1{font-size:10.4vw!important}}
