@@ -6,7 +6,7 @@ Webseite: https://moeewe.github.io/toolpath-preview/ · [English](README.md)
 
 ## Installieren
 
-1. `Toolpath-Preview.zip` unter [Releases](https://github.com/Moeewe/toolpath-preview/releases/latest) laden und öffnen.
+1. **[Toolpath-Preview.dmg](https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg)** laden und öffnen (eine ZIP liegt auch unter [Releases](https://github.com/Moeewe/toolpath-preview/releases/latest)).
 2. **Toolpath Preview** in den Ordner Programme ziehen.
 3. Einmal öffnen. Dabei meldet macOS die Vorschau an.
 4. Im Finder eine Datei auswählen und die Leertaste drücken.

@@ -6,9 +6,11 @@ Website: https://moeewe.github.io/toolpath-preview/ · [Deutsch](README.de.md)
 
 ![Toolpath Preview showing a 3D printer G-code](site/assets/en-vase.jpg)
 
+![Toolpath Preview showing a Rhino model](site/assets/en-rhino.jpg)
+
 ## Install
 
-1. Download `Toolpath-Preview.zip` from [Releases](https://github.com/Moeewe/toolpath-preview/releases/latest) and open it.
+1. Download **[Toolpath-Preview.dmg](https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg)** and open it (a ZIP is on the [Releases](https://github.com/Moeewe/toolpath-preview/releases/latest) page too).
 2. Drag **Toolpath Preview** into Applications.
 3. Open it once. macOS registers the preview then.
 4. Select a file in Finder and press the space bar.
@@ -53,7 +55,7 @@ Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install
 ./build.sh                 # build, install into ~/Applications, register Quick Look
 tools/render.sh out samples/*   # render files to PNG with the same drawing code (tests)
 python3 tools/make_samples.py   # rewrite the sample files
-SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=… ./release.sh   # signed, notarised ZIP
+SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=… ./release.sh   # signed, notarised DMG and ZIP
 ```
 
 | Folder | |

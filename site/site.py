@@ -8,14 +8,19 @@ from wsys import btn, hero, section, head, steps, stats, table, faq_html, callou
 
 VERSION = "1.1.0"
 REPO = "https://github.com/Moeewe/toolpath-preview"
-DOWNLOAD = REPO + "/releases/latest/download/Toolpath-Preview.zip"
+DOWNLOAD = REPO + "/releases/latest/download/Toolpath-Preview.dmg"
+# page on parametricsolutions.de (WordPress + TranslatePress, German at /de/toolpath-preview/); the fragment is
+# written to ../docs/wordpress and copied to parametricsolutions/ (see AGENTS.md). Images go to the media library
+# in December 2026, so they live under WP_UPLOADS.
+WP_PAGE = "https://parametricsolutions.de/toolpath-preview/"
+WP_UPLOADS = "https://parametricsolutions.de/wp-content/uploads/2026/12/"
 
 CONFIG = dict(
     name="Toolpath Preview",
     base_url="https://moeewe.github.io/toolpath-preview/",
     default_lang="de",
-    langs={"de": dict(label="DE", name="Deutsch", locale="de_DE"),
-           "en": dict(label="EN", name="English", locale="en_GB")},
+    langs={"de": dict(label="DE", name="Deutsch", locale="de_DE", wp_locale="de_DE"),
+           "en": dict(label="EN", name="English", locale="en_GB", wp_locale="en_US")},
     scope="tpp",
     favicon="favicon.png",
     assets=["assets/" + n for n in [
@@ -45,6 +50,11 @@ CONFIG = dict(
     forbidden=[r"lorem ipsum", r"®"],
     extra_css=["tpp.css"],
     out="../docs",
+    wp_translatepress=True,
+    wp_dark=False,   # parametricsolutions.de is light only
+    wp_bleed=True,
+    wp_asset_base=WP_UPLOADS,
+    wp_urls={"home": WP_PAGE},
 )
 
 
@@ -93,7 +103,7 @@ def home(L, ctx):
                   f'alt="{t("Finder-Symbole von neun Beispieldateien: Druck, Fräsen, Plotter, Zünd-Relief, KUKA, ABB, UR, APT, Weber", "Finder icons of nine sample files: print, milling, plotter, Zünd relief, KUKA, ABB, UR, APT, Weber")}"></div>'
                   + f'<p class="small muted center">{t("Auch die Dateisymbole im Finder zeigen den Pfad.", "The file icons in Finder show the path, too.")}</p>', tight=True)
         + section(head(t("In vier Schritten.", "Four steps."), id="schritte")
-                  + steps([(t("Laden", "Download"), t("Die ZIP-Datei laden und öffnen.", "Download the ZIP file and open it.")),
+                  + steps([(t("Laden", "Download"), t("Die DMG-Datei laden und öffnen.", "Download the DMG file and open it.")),
                            (t("Verschieben", "Move"), t("<code>Toolpath Preview</code> in den Ordner Programme ziehen.", "Drag <code>Toolpath Preview</code> into Applications.")),
                            (t("Einmal öffnen", "Open once"), t("Das Programm einmal starten. Dabei meldet macOS die Vorschau an.", "Start the app once. macOS registers the preview then.")),
                            (t("Leertaste", "Space bar"), t("Im Finder eine Datei wählen und die Leertaste drücken.", "Select a file in Finder and press the space bar."), True)], cols=4))

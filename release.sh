@@ -1,5 +1,6 @@
 #!/bin/bash
-# Builds a signed, notarised release ZIP in dist/ for GitHub Releases.
+# Builds a signed, notarised release in dist/ for GitHub Releases: Toolpath-Preview.dmg (open, drag into
+# Applications) and Toolpath-Preview.zip (same app, for people who prefer a ZIP).
 #   SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=<keychain profile> ./release.sh
 # The notary profile is made once with: xcrun notarytool store-credentials <profile> --apple-id … --team-id …
 # Without NOTARY_PROFILE the ZIP is signed but not notarised (Gatekeeper then asks people to allow it).
@@ -14,12 +15,27 @@ xcodebuild -project ToolpathPreview.xcodeproj -scheme ToolpathPreview -configura
 APP="build/Build/Products/Release/Toolpath Preview.app"
 codesign --verify --deep --strict "$APP"
 mkdir -p dist
-ZIP="dist/Toolpath-Preview.zip"
-ditto -c -k --keepParent "$APP" "$ZIP"
 if [ -n "${NOTARY_PROFILE:-}" ]; then
-  xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+  # notarise the app first, so both the DMG and the ZIP carry the stapled ticket
+  ditto -c -k --keepParent "$APP" dist/notarize.zip
+  xcrun notarytool submit dist/notarize.zip --keychain-profile "$NOTARY_PROFILE" --wait
+  rm dist/notarize.zip
   xcrun stapler staple "$APP"
-  rm "$ZIP"; ditto -c -k --keepParent "$APP" "$ZIP"
   spctl --assess --type execute -v "$APP"
 fi
-shasum -a 256 "$ZIP"
+ZIP="dist/Toolpath-Preview.zip"
+ditto -c -k --keepParent "$APP" "$ZIP"
+# disk image: the app and a link to Applications, to drag across
+STAGE="build/dmg"
+rm -rf "$STAGE"; mkdir -p "$STAGE"
+cp -R "$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"
+DMG="dist/Toolpath-Preview.dmg"
+hdiutil create -volname "Toolpath Preview" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" -quiet
+codesign --sign "$SIGN_IDENTITY" --timestamp "$DMG"
+if [ -n "${NOTARY_PROFILE:-}" ]; then
+  xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$DMG"
+  spctl --assess --type open --context context:primary-signature -v "$DMG"
+fi
+shasum -a 256 "$ZIP" "$DMG"

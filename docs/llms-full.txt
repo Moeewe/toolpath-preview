@@ -9,7 +9,7 @@ Language: de
 
 Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Kostenlos für den Mac.
 
-Für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) Formate ansehen
+Für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>) Formate ansehen
 - Kostenlos, MIT-Lizenz
 - macOS 13 oder neuer
 - Apple Silicon und Intel
@@ -23,7 +23,7 @@ Auch die Dateisymbole im Finder zeigen den Pfad.
 
 ### Laden
 
-Die ZIP-Datei laden und öffnen.
+Die DMG-Datei laden und öffnen.
 
 ### Verschieben
 
@@ -132,7 +132,7 @@ Rhino bringt eine eigene Quick-Look-Erweiterung mit. Welche gewinnt, entscheidet
 
 Nein, nur für macOS 13 und neuer.
 
-Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
+Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
 Version 1.1.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
 
@@ -145,7 +145,7 @@ Language: en
 
 Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Free for the Mac.
 
-Download for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>) See the formats
+Download for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>) See the formats
 - Free, MIT licence
 - macOS 13 or later
 - Apple silicon and Intel
@@ -159,7 +159,7 @@ The file icons in Finder show the path, too.
 
 ### Download
 
-Download the ZIP file and open it.
+Download the DMG file and open it.
 
 ### Move
 
@@ -268,7 +268,7 @@ Rhino brings its own Quick Look extension. macOS decides which one wins. You can
 
 No, macOS 13 and later only.
 
-Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.zip>)
+Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
 Version 1.1.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
 

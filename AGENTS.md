@@ -9,7 +9,9 @@ Gilt: **ps-methode** (`~/Projekte/ps-methode`). Zuerst `~/Projekte/ps-methode/KI
 - Ein Leser je Formatfamilie: `GcodeReader`, `HpglReader`, `RobotReaders`, `RhinoReader` (.3dm, ohne openNURBS), `GhReader` (.gh/.ghx). Modelle und Graphen laufen über `Document`, gezeichnet in `Model3D.swift` und `GhDraw.swift`. Neue Formate: Endung in `Toolpath.extensions`, UTI in `project.yml` (App und beide Erweiterungen), Zeile in README und `site/site.py`, Beispiel in `tools/make_samples.py` (`samples/workshop.3dm` macht `tools/make_sample_3dm.py` in Rhino).
 - Leicht und schnell bleiben (Moritz, 09.12.2026): keine schweren Abhängigkeiten, Zeichenzeiten nach Änderungen messen.
 - Prüfen ohne Sandbox: `tools/render.sh <out> <dateien>` (gleicher Zeichencode wie App und Vorschau).
-- Webseite: `site/` mit `~/Projekte/website-system`, Ausgabe `docs/` (GitHub Pages), `docs/wordpress` löschen.
+- Webseite: `site/` mit `~/Projekte/website-system`, Ausgabe `docs/` (GitHub Pages).
+- Seite und Projektkarte für parametricsolutions.de: nach dem Bauen `python3 parametricsolutions/make.py` (holt `docs/wordpress/home.html`, Bilder mit Präfix nach `parametricsolutions/uploads/`). Einfügen und Hochladen in WordPress macht Moritz (`G-10`).
+- Release: `release.sh` mit `SIGN_IDENTITY` (Developer ID, Hash nehmen: zwei gleichnamige Zertifikate) und `NOTARY_PROFILE` → `dist/Toolpath-Preview.dmg` und `.zip`.
 
 ## Ausnahmen von der Methode
 | Regel | Hier stattdessen | Grund |
