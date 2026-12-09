@@ -48,9 +48,9 @@ card = (f'<article class="ps-side__card ps-side__card--wide"><a class="ps-side__
         f'<div class="ps-side__body"><div class="ps-side__meta">'
         + both(f"macOS · Free · Open source · {gh}", f"macOS · Kostenlos · Open Source · {gh}")
         + f'</div><h5 class="ps-side__title"><a href="{PAGE}">Toolpath Preview</a></h5><p class="ps-side__text">'
-        + both("Press the space bar in Finder and machine code shows up as a 3D path: G-code, HP-GL, KUKA, ABB, UR, APT and Weber DXR. "
+        + both("Press the space bar in Finder and machine code shows up as a 3D path: G-code (also .3mf and .bgcode), HP-GL, KUKA, ABB, UR, APT and Weber DXR. "
                "Rhino models and Grasshopper definitions too, without starting Rhino. Missing your format? Describe it in a small file.",
-               "Leertaste im Finder, und Maschinencode erscheint als 3D-Pfad: G-Code, HP-GL, KUKA, ABB, UR, APT und Weber DXR. "
+               "Leertaste im Finder, und Maschinencode erscheint als 3D-Pfad: G-Code (auch .3mf und .bgcode), HP-GL, KUKA, ABB, UR, APT und Weber DXR. "
                "Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Fehlt dein Format, beschreibst du es in einer kleinen Datei.")
         + f'</p><p class="ps-side__text ps-side__cta"><a href="{PAGE}">'
         + both("Download for Mac →", "Für Mac laden →")
