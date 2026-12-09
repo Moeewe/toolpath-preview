@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "downloadURL": "https://github.com/Moeewe/toolpath-preview/releases/download/v1.3.0/Toolpath-Preview.dmg",
+  "version": "1.3.1",
+  "downloadURL": "https://github.com/Moeewe/toolpath-preview/releases/download/v1.3.1/Toolpath-Preview.dmg",
   "notes": "3MF files (models and sliced Bambu / Orca plates), Prusa .bgcode, UltiMaker .ufp, FlashForge .gx and .gcode.gz. Notarised by Apple: opens without a warning.",
   "notesDE": "3MF-Dateien (Modelle und geslicte Bambu-/Orca-Platten), Prusa .bgcode, UltiMaker .ufp, FlashForge .gx und .gcode.gz. Von Apple notarisiert: öffnet ohne Warnung.",
   "messages": [],
