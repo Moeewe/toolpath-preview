@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
-  "downloadURL": "https://github.com/Moeewe/toolpath-preview/releases/download/v1.1.0/Toolpath-Preview.dmg",
-  "notes": "",
-  "notesDE": "",
+  "version": "1.2.0",
+  "downloadURL": "https://github.com/Moeewe/toolpath-preview/releases/download/v1.2.0/Toolpath-Preview.dmg",
+  "notes": "Own file formats from a small JSON file, update check with messages, centred icon.",
+  "notesDE": "Eigene Dateiformate aus einer kleinen JSON-Datei, Update-Prüfung mit Nachrichten, mittiges Symbol.",
   "messages": [],
   "formats": []
 }
