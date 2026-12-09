@@ -108,6 +108,11 @@ final class Toolpath {
     static func load(url: URL) throws -> Toolpath {
         let data = try Data(contentsOf: url, options: .mappedIfSafe)
         let ext = url.pathExtension.lowercased()
+        // wrapped G-code (Shared/Packages.swift): .gcode.3mf, .ufp, .bgcode, .gx, .gcode.gz
+        if ext == "3mf" || Packages.extensions.contains(ext) {
+            guard let u = Packages.gcode(data, ext: ext) else { throw NotAToolpath() }
+            return try unwrapped(u, name: url.lastPathComponent)
+        }
         // an own format for this ending comes first, also over the built-in ones; one from the server
         // only for endings no built-in reader knows
         let builtIn = extensions.values.contains { $0.contains(ext) }
@@ -149,6 +154,16 @@ final class Toolpath {
         guard let p = best, p.segmentCount > 0 else { throw NotAToolpath() }
         p.finish()
         if ext == "dxr" { p.format = "Weber DXR" }
+        return p
+    }
+
+    static func unwrapped(_ u: Packages.Unwrapped, name: String) throws -> Toolpath {
+        let p = Toolpath()
+        p.name = name
+        u.gcode.withUnsafeBytes { raw in read(.gcode, raw.bindMemory(to: UInt8.self), into: p) }
+        guard p.segmentCount > 0 else { throw NotAToolpath() }
+        p.finish()
+        p.format = u.note.isEmpty ? u.format : u.format + ", " + u.note
         return p
     }
 
@@ -357,11 +372,13 @@ enum Bytes {
             while i < e && isDigit(p[i]) { v += Double(p[i] - 48) * f; f *= 0.1; i += 1; digits += 1 }
         } else if i < e && p[i] == 46 && digits > 0 { i += 1 }   // "10."
         if digits == 0 { return nil }
-        if i < e && (p[i] == 101 || p[i] == 69) {   // exponent
+        // exponent only as a lower-case e ("1e-05" from scripts): an upper-case E is the extruder word in
+        // G-code without spaces ("Y76.542E2.2035", PrusaSlicer binary G-code)
+        if i < e && p[i] == 101 {
             var j = i + 1, eneg = false, ev = 0, ed = 0
             if j < e && (p[j] == 45 || p[j] == 43) { eneg = p[j] == 45; j += 1 }
-            while j < e && isDigit(p[j]) { ev = ev * 10 + Int(p[j] - 48); j += 1; ed += 1 }
-            if ed > 0 { v *= pow(10, Double(eneg ? -ev : ev)); i = j }
+            while j < e && isDigit(p[j]) && ed < 4 { ev = ev * 10 + Int(p[j] - 48); j += 1; ed += 1 }
+            if ed > 0 && !(j < e && (p[j] == 46 || isDigit(p[j]))) { v *= pow(10, Double(eneg ? -ev : ev)); i = j }
         }
         k = i
         return neg ? -v : v

@@ -14,13 +14,28 @@ enum Document {
     /// formats (CustomFormat.quickLookEndings): without a format it steps aside at once.
     static func canOpen(_ url: URL) -> Bool {
         let ext = url.pathExtension.lowercased()
-        if modelExtensions.contains(ext) || graphExtensions.contains(ext) { return true }
+        if modelExtensions.contains(ext) || graphExtensions.contains(ext) || ext == "3mf" { return true }
+        if ext == "gz" { return isGcodeGz(url) }
+        if Packages.extensions.contains(ext) { return true }
         if Toolpath.extensions.values.contains(where: { $0.contains(ext) }) { return true }
         return CustomFormat.format(for: ext) != nil || CustomFormat.serverFormat(for: ext) != nil
     }
 
+    /// .gz only when it is gzipped G-code (name.gcode.gz): other archives keep their own preview.
+    static func isGcodeGz(_ url: URL) -> Bool {
+        let inner = (url.deletingPathExtension().lastPathComponent as NSString).pathExtension.lowercased()
+        return Toolpath.extensions[.gcode]?.contains(inner) == true
+    }
+
     static func load(url: URL) throws -> Document {
         let ext = url.pathExtension.lowercased()
+        if ext == "3mf" {
+            // a sliced plate (Bambu, Orca) shows its toolpath, a project its models
+            let data = try Data(contentsOf: url, options: .mappedIfSafe)
+            guard let zip = Zip(data) else { throw ThreeMFReader.NoModel() }
+            if let u = Packages.gcode(data, ext: "3mf") { return .toolpath(try Toolpath.unwrapped(u, name: url.lastPathComponent)) }
+            return .model(try ThreeMFReader.read(zip, name: url.lastPathComponent))
+        }
         if modelExtensions.contains(ext) {
             let data = try Data(contentsOf: url, options: .mappedIfSafe)
             return .model(try RhinoReader.read(data, name: url.lastPathComponent))

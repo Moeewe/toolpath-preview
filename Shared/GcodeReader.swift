@@ -1,4 +1,5 @@
 import Foundation
+import simd
 
 /// G-code for printers, mills, routers and lasers, and Weber .dxr programs.
 ///
@@ -14,6 +15,8 @@ enum GcodeReader {
     static func read(_ bytes: UnsafeBufferPointer<UInt8>, into p: Toolpath) {
         var s = State(program: p)
         Bytes.lines(bytes) { a, b in s.line(bytes, a, b) }
+        // the nozzle temperature that printed the most (start code also heats for purging and wiping)
+        if let t = s.nozzleUse.max(by: { $0.value < $1.value })?.key { p.nozzleTemp = t }
     }
 
     private struct State {
@@ -30,6 +33,8 @@ enum GcodeReader {
         var known = false
         var spindleSeen = false
         var markerKind = 0
+        var nozzle = 0.0
+        var nozzleUse: [Double: Double] = [:]
 
         init(program: Toolpath) { self.program = program }
 
@@ -134,6 +139,8 @@ enum GcodeReader {
             var ext = 0.0
             var pendingM = -1
             var I = 0.0, J = 0.0, K = 0.0, R: Double?, hasIJK = false, P = 0
+            // X Y Z on a line with a setting (M201 X.. Y.., M92, G28 homing, Bambu M620 / M1006 / G380) are no move
+            var setting = false, sawABC = false
             var k = s
             while k < e {
                 let c = p[k]
@@ -171,7 +178,7 @@ enum GcodeReader {
                 let G: UInt32 = 0x47, M: UInt32 = 0x4D, S: UInt32 = 0x53, XE: UInt32 = 0x5845, T: UInt32 = 0x54
                 let A: UInt32 = 0x41, B: UInt32 = 0x42, C: UInt32 = 0x43
                 let KI: UInt32 = 0x49, KJ: UInt32 = 0x4A, KK: UInt32 = 0x4B, KR: UInt32 = 0x52, KP: UInt32 = 0x50
-                guard let v = value else {
+                guard let v = value, v.isFinite, abs(v) < 1e12 else {
                     // only real "NaN" / "Inf" values count, not words of a message (M0 Click if ready)
                     if len <= 2 && [X, Y, Z, E, F, XE].contains(key) && m < e && (p[m] | 0x20 == 110 || p[m] | 0x20 == 105) && m + 2 < e && (p[m + 1] | 0x20 == 97 || p[m + 1] | 0x20 == 110) { program.badNumbers += 1 }
                     continue
@@ -189,7 +196,8 @@ enum GcodeReader {
                     case 901: arcAbsolute = true
                     case 911: arcAbsolute = false
                     case 920: g92 = true
-                    default: break
+                    case 40, 100, 110, 280, 300, 600, 610: setting = true
+                    default: if (290..<300).contains(g10) || (380..<390).contains(g10) || g10 >= 1000 { setting = true }
                     }
                 case M:
                     let mi = Int(v.rounded())
@@ -197,16 +205,18 @@ enum GcodeReader {
                     else if mi == 83 { relativeE = true }
                     else if mi == 3 || mi == 4 { spindleSeen = true; pendingM = mi }
                     else { pendingM = mi }
+                    if mi >= 100 || [17, 18, 84, 92].contains(mi) { setting = true }
                 case S:
-                    if (pendingM == 104 || pendingM == 109), v > 0, program.nozzleTemp == nil { program.nozzleTemp = v }
-                    else if (pendingM == 140 || pendingM == 190), v > 0, program.bedTemp == nil { program.bedTemp = v }
+                    // the highest: start code often warms up low first (Bambu M104 S75 while levelling)
+                    if (pendingM == 104 || pendingM == 109), v > 0 { nozzle = v; if program.nozzleTemp == nil { program.nozzleTemp = v } }
+                    else if (pendingM == 140 || pendingM == 190), v > 0 { program.bedTemp = max(program.bedTemp ?? 0, v) }
                     else if pendingM == 106, v > 0, program.fan == nil { program.fan = v }
                     else if pendingM == -1 || pendingM == 3 || pendingM == 4 || pendingM == 6, v > 0, program.spindle == nil, v >= 500 { program.spindle = v }
-                case T: if v >= 0 && v < 1000 { program.tools.insert(Int(v)) }
+                case T: if v >= 0 && v < 1000 && !setting { program.tools.insert(Int(v)) }
                 case X: target.x = absolute ? v * unit : target.x + v * unit; hasXYZ = true
                 case Y: target.y = absolute ? v * unit : target.y + v * unit; hasXYZ = true
                 case Z: target.z = absolute ? v * unit : target.z + v * unit; hasXYZ = true
-                case A, B, C: if abs(v) > 0.01 && len == 1 { program.tilted = true }
+                case A, B, C: if abs(v) > 0.01 && len == 1 { sawABC = true }
                 case KI: I = v * unit; hasIJK = true
                 case KJ: J = v * unit; hasIJK = true
                 case KK: K = v * unit; hasIJK = true
@@ -222,6 +232,8 @@ enum GcodeReader {
                 }
             }
             if g92 { if hasXYZ { cur = target }; return }
+            if setting { return }
+            if sawABC { program.tilted = true }
             guard hasXYZ, motion <= 3 else { return }
             if !known { known = true; cur = target; return }
             if (motion == 2 || motion == 3) && (hasIJK || R != nil) {
@@ -232,6 +244,7 @@ enum GcodeReader {
         }
 
         mutating func move(to t: SIMD3<Double>, e: Double) {
+            if e > 1e-9 && nozzle > 0 { nozzleUse[nozzle, default: 0] += simd_distance(cur, t) }
             program.add(cur, t, print: e > 1e-9, feedMove: motion != 0, feed: motion == 0 ? 0 : feed, e: e)
             cur = t
         }

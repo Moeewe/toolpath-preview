@@ -1,6 +1,6 @@
 # Toolpath Preview
 
-**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Rhino `.3dm` models and Grasshopper `.gh` / `.ghx` canvases, too. Finder icons show the path, too. Your machine writes its own format? Describe it in a small JSON file and the preview reads it ([own formats](#own-formats)).
+**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Sliced `.gcode.3mf`, `.bgcode`, `.ufp` and `.gx` files, `.3mf` models, Rhino `.3dm` models and Grasshopper `.gh` / `.ghx` canvases, too. Finder icons show the path, too. Your machine writes its own format? Describe it in a small JSON file and the preview reads it ([own formats](#own-formats)).
 
 Website: https://moeewe.github.io/toolpath-preview/ · [Deutsch](README.de.md)
 
@@ -30,6 +30,8 @@ Needs macOS 13 or later, Apple silicon or Intel. If the space bar still shows te
 | ABB RAPID | `.mod .modx .prg` | MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
 | Universal Robots | `.script .urscript` | movel, movep, movec, movej with `p[…]` and pose variables |
 | APT / CL data | `.cls .apt .aptsource .cl .cldata` | GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+| G-code in a package | `.gcode.3mf` (Bambu Studio, Orca), `.bgcode` (PrusaSlicer binary), `.ufp` (UltiMaker Cura), `.gx` (FlashForge), `.gcode.gz` | unpacked in memory and read as G-code; a 3MF with several plates shows the first sliced one |
+| 3MF model | `.3mf` (Bambu Studio, Orca, PrusaSlicer, Cura, Windows) | meshes of all build items with their placement on the plate, also when Bambu splits objects into several files |
 | Rhino model | `.3dm` (Rhino 5 to 9) | curves, polysurfaces (shaded from the render meshes Rhino saves, plus edges), extrusions, meshes, NURBS surfaces, points, point clouds, blocks; layer and object colours, hidden objects and layers |
 | Grasshopper | `.gh .ghx` | the canvas as saved: components with their inputs and outputs, parameters, wires, groups, panels, sliders, notes; plug-ins the file needs |
 
@@ -86,4 +88,4 @@ SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=… ./release.sh   
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). By [parametricsolutions](https://parametricsolutions.de/), the makers of LARGER.slicer.
+MIT, see [LICENSE](LICENSE). Developed by Moritz Wesseler · [PARAMETRIC Solutions](https://parametricsolutions.de/), 2026, the makers of LARGER.slicer.

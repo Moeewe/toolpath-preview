@@ -1,8 +1,8 @@
 {
   "version": "1.2.0",
   "downloadURL": "https://github.com/Moeewe/toolpath-preview/releases/download/v1.2.0/Toolpath-Preview.dmg",
-  "notes": "Own file formats from a small JSON file, update check with messages, centred icon.",
-  "notesDE": "Eigene Dateiformate aus einer kleinen JSON-Datei, Update-Prüfung mit Nachrichten, mittiges Symbol.",
+  "notes": "3MF files (models and sliced Bambu / Orca plates), Prusa .bgcode, UltiMaker .ufp, FlashForge .gx and .gcode.gz. Notarised by Apple: opens without a warning.",
+  "notesDE": "3MF-Dateien (Modelle und geslicte Bambu-/Orca-Platten), Prusa .bgcode, UltiMaker .ufp, FlashForge .gx und .gcode.gz. Von Apple notarisiert: öffnet ohne Warnung.",
   "messages": [],
   "formats": []
 }

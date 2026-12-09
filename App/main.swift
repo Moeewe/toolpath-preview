@@ -83,8 +83,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func refreshWelcome() {
         guard let w = welcome else { return }
         let text = NSTextField(wrappingLabelWithString: Lang.t(
-            "Open a machine program (G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), a Rhino model (.3dm) or a Grasshopper file (.gh, .ghx): File > Open, or drag it onto this app.\n\nIn Finder: select the file and press the space bar for a preview. The file icons show the path. Nothing else to set up: this app only has to be in Applications and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys for the layers (or the program steps), T top, F front, I iso, C or the Centre button brings everything back into view, double click resets.",
-            "Öffne ein Maschinenprogramm (G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), ein Rhino-Modell (.3dm) oder eine Grasshopper-Datei (.gh, .ghx): Ablage > Öffnen oder auf dieses Programm ziehen.\n\nIm Finder: Datei auswählen und Leertaste drücken, dann kommt die Vorschau. Die Dateisymbole zeigen den Pfad. Sonst ist nichts einzurichten: das Programm muss nur in „Programme“ liegen und einmal geöffnet sein.\n\nIn der Vorschau und hier: ziehen dreht, mit Wahltaste verschieben, scrollen zoomt, Pfeiltasten für die Layer (oder Programmschritte), T oben, F vorne, I schräg, C oder der Knopf „Zentrieren“ holt alles wieder ins Bild, Doppelklick setzt zurück."))
+            "Open a machine program (G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), G-code in a package (.gcode.3mf, .bgcode, .ufp, .gx), a 3D model (.3mf, Rhino .3dm) or a Grasshopper file (.gh, .ghx): File > Open, or drag it onto this app.\n\nIn Finder: select the file and press the space bar for a preview. The file icons show the path. Nothing else to set up: this app only has to be in Applications and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys for the layers (or the program steps), T top, F front, I iso, C or the Centre button brings everything back into view, double click resets.",
+            "Öffne ein Maschinenprogramm (G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), verpackten G-Code (.gcode.3mf, .bgcode, .ufp, .gx), ein 3D-Modell (.3mf, Rhino .3dm) oder eine Grasshopper-Datei (.gh, .ghx): Ablage > Öffnen oder auf dieses Programm ziehen.\n\nIm Finder: Datei auswählen und Leertaste drücken, dann kommt die Vorschau. Die Dateisymbole zeigen den Pfad. Sonst ist nichts einzurichten: das Programm muss nur in „Programme“ liegen und einmal geöffnet sein.\n\nIn der Vorschau und hier: ziehen dreht, mit Wahltaste verschieben, scrollen zoomt, Pfeiltasten für die Layer (oder Programmschritte), T oben, F vorne, I schräg, C oder der Knopf „Zentrieren“ holt alles wieder ins Bild, Doppelklick setzt zurück."))
         let button = NSButton(title: Lang.t("Open …", "Öffnen …"), target: self, action: #selector(openDocument(_:)))
         button.keyEquivalent = "\r"
         let formats = NSButton(title: Lang.t("Own formats …", "Eigene Formate …"), target: self, action: #selector(showFormats(_:)))
@@ -95,7 +95,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         status.font = .systemFont(ofSize: 11.5)
         text.preferredMaxLayoutWidth = Self.welcomeWidth - 40
         status.preferredMaxLayoutWidth = Self.welcomeWidth - 40
-        let stack = NSStackView(views: updateViews() + [text, status, buttons])
+        let credit = NSTextField(labelWithString: Lang.t("Developed by Moritz Wesseler · PARAMETRIC Solutions, 2026", "Entwickelt von Moritz Wesseler · PARAMETRIC Solutions, 2026"))
+        credit.textColor = .tertiaryLabelColor
+        credit.font = .systemFont(ofSize: 11)
+        let stack = NSStackView(views: updateViews() + [text, status, buttons, credit])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 16

@@ -6,7 +6,7 @@ Facts on this page come from the code (Shared/*Reader.swift) and from measuremen
 """
 from wsys import btn, hero, section, head, steps, stats, table, faq_html, callout, ticks
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 REPO = "https://github.com/Moeewe/toolpath-preview"
 DOWNLOAD = REPO + "/releases/latest/download/Toolpath-Preview.dmg"
 # page on parametricsolutions.de (WordPress + TranslatePress, German at /de/toolpath-preview/); the fragment is
@@ -43,9 +43,9 @@ CONFIG = dict(
         f'<li><a href="{REPO}">GitHub</a></li><li><a href="{REPO}/releases">{ctx.t("Versionen", "Releases")}</a></li>'
         f'<li><a href="{REPO}/issues">{ctx.t("Fehler melden", "Report a problem")}</a></li></ul></div>'
         f'<div><b>parametricsolutions</b><ul><li><a href="https://parametricsolutions.de/">parametricsolutions.de</a></li></ul></div>'
-        f'<div class="legal"><span>Version {VERSION}</span></div></div></footer>'),
-    llms=dict(summary={"de": "Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad, Rhino-Modelle (.3dm) schattiert und Grasshopper-Definitionen (.gh, .ghx) als Leinwand in der Finder-Übersicht des Mac, ohne dass Rhino laufen muss. Kostenlos, MIT-Lizenz.",
-                          "en": "Toolpath Preview shows machine programs (G-code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) as 3D paths, Rhino models (.3dm) shaded and Grasshopper definitions (.gh, .ghx) as a canvas in macOS Quick Look, without Rhino running. Free, MIT licence."},
+        f'<div class="legal"><span>{ctx.t("Entwickelt von Moritz Wesseler · PARAMETRIC Solutions, 2026", "Developed by Moritz Wesseler · PARAMETRIC Solutions, 2026")} · Version {VERSION}</span></div></div></footer>'),
+    llms=dict(summary={"de": "Toolpath Preview zeigt Maschinenprogramme (G-Code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) als 3D-Pfad, verpackten G-Code (.gcode.3mf, .bgcode, .ufp, .gx), 3MF- und Rhino-Modelle (.3mf, .3dm) schattiert und Grasshopper-Definitionen (.gh, .ghx) als Leinwand in der Finder-Übersicht des Mac, ohne dass Rhino laufen muss. Kostenlos, MIT-Lizenz.",
+                          "en": "Toolpath Preview shows machine programs (G-code, HP-GL, KUKA KRL, ABB RAPID, URScript, APT/CL, Weber DXR) as 3D paths, packed G-code (.gcode.3mf, .bgcode, .ufp, .gx), 3MF and Rhino models (.3mf, .3dm) shaded and Grasshopper definitions (.gh, .ghx) as a canvas in macOS Quick Look, without Rhino running. Free, MIT licence."},
               section={"de": "Seiten (Deutsch)", "en": "Pages (English)"}),
     forbidden=[r"lorem ipsum", r"®"],
     extra_css=["tpp.css"],
@@ -84,6 +84,12 @@ def home(L, ctx):
         ("ABB RAPID", "<code>.mod .modx .prg</code>", t("MoveL, MoveC, MoveJ, benannte robtargets, <code>Offs()</code>", "MoveL, MoveC, MoveJ, named robtargets, <code>Offs()</code>")),
         ("Universal Robots", "<code>.script .urscript</code>", t("movel, movep, movec, movej mit <code>p[…]</code> und Posen-Variablen", "movel, movep, movec, movej with <code>p[…]</code> and pose variables")),
         ("APT / CL", "<code>.cls .apt .aptsource .cl .cldata</code>", t("GOTO, RAPID, FEDRAT, UNITS, LOADTL", "GOTO, RAPID, FEDRAT, UNITS, LOADTL")),
+        (t("Verpackter G-Code", "Packed G-code"), "<code>.gcode.3mf .bgcode .ufp .gx .gcode.gz</code>",
+         t("Bambu Studio und Orca (.gcode.3mf, erste geslicte Platte), PrusaSlicer binär, UltiMaker Cura, FlashForge; im Speicher entpackt und als G-Code gelesen",
+           "Bambu Studio and Orca (.gcode.3mf, first sliced plate), PrusaSlicer binary, UltiMaker Cura, FlashForge; unpacked in memory and read as G-code")),
+        (t("3MF-Modell", "3MF model"), "<code>.3mf</code>",
+         t("Netze aller Objekte so, wie sie auf der Platte stehen (Bambu, Orca, PrusaSlicer, Cura)",
+           "meshes of all objects as they sit on the plate (Bambu, Orca, PrusaSlicer, Cura)")),
         (t("Rhino-Modell", "Rhino model"), "<code>.3dm</code>",
          t("Rhino 5 bis 9: Kurven, Flächenverbände schattiert mit Kanten, Extrusionen, Netze, Flächen, Punkte, Blöcke; Layer- und Objektfarben, ausgeblendete Objekte",
            "Rhino 5 to 9: curves, polysurfaces shaded with edges, extrusions, meshes, surfaces, points, blocks; layer and object colours, hidden objects")),
@@ -158,7 +164,7 @@ def home(L, ctx):
                            (t("Weber-Regeln", "Weber rules"), t("Name höchstens 45 Zeichen, nur A–Z 0–9 _ -, Windows-Zeilenenden, reines ASCII", "name at most 45 characters, only A–Z 0–9 _ -, Windows line ends, plain ASCII"))]))
         + section(head(t("Fragen", "Questions")) + faq_html(FAQ(L)), narrow=True)
         + section('<div class="center">' + btn(DOWNLOAD, t("Toolpath Preview für Mac laden", "Download Toolpath Preview for Mac"), solid=True)
-                  + f'<p class="small muted">{t("Version", "Version")} {VERSION} · <a href="{REPO}">{t("Quellcode auf GitHub", "Source code on GitHub")}</a></p></div>', tight=True)
+                  + f'<p class="small muted">{t("Version", "Version")} {VERSION} · <a href="{REPO}">{t("Quellcode auf GitHub", "Source code on GitHub")}</a><br>{t("Entwickelt von Moritz Wesseler · PARAMETRIC Solutions, 2026", "Developed by Moritz Wesseler · PARAMETRIC Solutions, 2026")}</p></div>', tight=True)
     )
 
 

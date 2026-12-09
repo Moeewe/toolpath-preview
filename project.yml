@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "4"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     ENABLE_HARDENED_RUNTIME: YES
@@ -42,7 +42,7 @@ targets:
         CFBundleDisplayName: Toolpath Preview
         CFBundleIconFile: AppIcon
         LSApplicationCategoryType: public.app-category.developer-tools
-        NSHumanReadableCopyright: "parametricsolutions · MIT licence"
+        NSHumanReadableCopyright: "© 2026 Moritz Wesseler · PARAMETRIC Solutions · MIT licence"
         UTImportedTypeDeclarations:
           - UTTypeIdentifier: de.parametricsolutions.toolpath.gcode
             UTTypeDescription: G-code program
@@ -94,6 +94,17 @@ targets:
             UTTypeConformsTo: [public.plain-text]
             UTTypeTagSpecification:
               public.filename-extension: [cls, apt, aptsource, cl, cldata]
+          # 3MF: the same identifier Bambu Studio uses, so the two agree when both are installed
+          - UTTypeIdentifier: com.bambulab.3mf
+            UTTypeDescription: 3MF model or sliced plate
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [3mf]
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.package
+            UTTypeDescription: Packed G-code (Prusa .bgcode, UltiMaker .ufp, FlashForge .gx)
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [bgcode, ufp, gx]
           # endings kept free for own formats (FORMATS.md): the space bar works for them once a format names them.
           # Same list as CustomFormat.quickLookEndings.
           - UTTypeIdentifier: de.parametricsolutions.toolpath.other
@@ -105,7 +116,7 @@ targets:
           - CFBundleTypeName: Machine program
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
-            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other, public.plain-text, public.data]
+            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other, com.bambulab.3mf, de.parametricsolutions.toolpath.package, public.plain-text, public.data]
     entitlements:
       path: App/App.entitlements
       properties:
@@ -138,7 +149,7 @@ targets:
           NSExtensionAttributes:
             QLIsDataBasedPreview: false
             QLSupportsSearchableItems: false
-            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other]
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other, com.bambulab.3mf, de.parametricsolutions.toolpath.package]
     entitlements:
       path: Preview/Preview.entitlements
       properties:
@@ -165,7 +176,7 @@ targets:
           NSExtensionAttributes:
             QLThumbnailMinimumDimension: 0
             # Rhino models keep the icons Rhino draws; Grasshopper files get their canvas
-            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other]
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other, com.bambulab.3mf, de.parametricsolutions.toolpath.package]
     entitlements:
       path: Thumbnail/Thumbnail.entitlements
       properties:

@@ -70,6 +70,8 @@ Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsc
 |ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, benannte robtargets, `Offs()` |
 |Universal Robots |`.script .urscript` |movel, movep, movec, movej mit `p[…]` und Posen-Variablen |
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+|Verpackter G-Code |`.gcode.3mf .bgcode .ufp .gx .gcode.gz` |Bambu Studio und Orca (.gcode.3mf, erste geslicte Platte), PrusaSlicer binär, UltiMaker Cura, FlashForge; im Speicher entpackt und als G-Code gelesen |
+|3MF-Modell |`.3mf` |Netze aller Objekte so, wie sie auf der Platte stehen (Bambu, Orca, PrusaSlicer, Cura) |
 |Rhino-Modell |`.3dm` |Rhino 5 bis 9: Kurven, Flächenverbände schattiert mit Kanten, Extrusionen, Netze, Flächen, Punkte, Blöcke; Layer- und Objektfarben, ausgeblendete Objekte |
 |Grasshopper |`.gh .ghx` |die Leinwand wie gespeichert: Komponenten, Verbindungen, Gruppen, Panels, Slider, Notizen, nötige Plug-ins |
 |Eigenes Format |frei wählbar |in einer kleinen JSON-Datei beschrieben: so geht es |
@@ -161,7 +163,8 @@ Nein, nur für macOS 13 und neuer.
 
 Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
-Version 1.2.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.3.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Entwickelt von Moritz Wesseler · PARAMETRIC Solutions, 2026
 
 ---
 
@@ -233,6 +236,8 @@ Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF.
 |ABB RAPID |`.mod .modx .prg` |MoveL, MoveC, MoveJ, named robtargets, `Offs()` |
 |Universal Robots |`.script .urscript` |movel, movep, movec, movej with `p[…]` and pose variables |
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
+|Packed G-code |`.gcode.3mf .bgcode .ufp .gx .gcode.gz` |Bambu Studio and Orca (.gcode.3mf, first sliced plate), PrusaSlicer binary, UltiMaker Cura, FlashForge; unpacked in memory and read as G-code |
+|3MF model |`.3mf` |meshes of all objects as they sit on the plate (Bambu, Orca, PrusaSlicer, Cura) |
 |Rhino model |`.3dm` |Rhino 5 to 9: curves, polysurfaces shaded with edges, extrusions, meshes, surfaces, points, blocks; layer and object colours, hidden objects |
 |Grasshopper |`.gh .ghx` |the canvas as saved: components, wires, groups, panels, sliders, notes, plug-ins needed |
 |Own format |your choice |described in a small JSON file: how it works |
@@ -324,5 +329,6 @@ No, macOS 13 and later only.
 
 Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
-Version 1.2.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.3.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Developed by Moritz Wesseler · PARAMETRIC Solutions, 2026
 
