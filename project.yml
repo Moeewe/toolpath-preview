@@ -29,6 +29,8 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Toolpath Preview
         CFBundleIconFile: AppIcon
         LSApplicationCategoryType: public.app-category.developer-tools
@@ -108,6 +110,8 @@ targets:
     info:
       path: Preview/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Toolpath Preview
         NSExtension:
           NSExtensionPointIdentifier: com.apple.quicklook.preview
@@ -132,6 +136,8 @@ targets:
     info:
       path: Thumbnail/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Toolpath Thumbnail
         NSExtension:
           NSExtensionPointIdentifier: com.apple.quicklook.thumbnail
