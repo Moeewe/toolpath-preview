@@ -83,8 +83,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func refreshWelcome() {
         guard let w = welcome else { return }
         let text = NSTextField(wrappingLabelWithString: Lang.t(
-            "Open a machine program (G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), G-code in a package (.gcode.3mf, .bgcode, .ufp, .gx), a 3D model (.3mf, Rhino .3dm) or a Grasshopper file (.gh, .ghx): File > Open, or drag it onto this app.\n\nIn Finder: select the file and press the space bar for a preview. The file icons show the path. Nothing else to set up: this app only has to be in Applications and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys for the layers (or the program steps), T top, F front, I iso, C or the Centre button brings everything back into view, double click resets.",
-            "Öffne ein Maschinenprogramm (G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), verpackten G-Code (.gcode.3mf, .bgcode, .ufp, .gx), ein 3D-Modell (.3mf, Rhino .3dm) oder eine Grasshopper-Datei (.gh, .ghx): Ablage > Öffnen oder auf dieses Programm ziehen.\n\nIm Finder: Datei auswählen und Leertaste drücken, dann kommt die Vorschau. Die Dateisymbole zeigen den Pfad. Sonst ist nichts einzurichten: das Programm muss nur in „Programme“ liegen und einmal geöffnet sein.\n\nIn der Vorschau und hier: ziehen dreht, mit Wahltaste verschieben, scrollen zoomt, Pfeiltasten für die Layer (oder Programmschritte), T oben, F vorne, I schräg, C oder der Knopf „Zentrieren“ holt alles wieder ins Bild, Doppelklick setzt zurück."))
+            "Open a machine program (G-code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), G-code in a package (.gcode.3mf, .bgcode, .ufp, .gx), a 3D model (.3mf, Rhino .3dm) or a Grasshopper file (.gh, .ghx): use File › Open or drag it onto this window.\n\nIn Finder: select a file and press the space bar to see the preview. The file icons show the path, too. There is nothing else to set up: the app only has to be in the Applications folder and opened once.\n\nIn the preview and here: drag to turn, Option-drag to move, scroll to zoom, arrow keys to step through the layers (or program steps). T shows the top, F the front, I an angled view. C or the Centre button brings everything back into view, a double click resets the view.",
+            "Öffne ein Maschinenprogramm (G-Code, Weber .dxr, HP-GL .plt, KUKA .src, ABB .mod, URScript, APT/CL), verpackten G-Code (.gcode.3mf, .bgcode, .ufp, .gx), ein 3D-Modell (.3mf, Rhino .3dm) oder eine Grasshopper-Datei (.gh, .ghx): über Ablage › Öffnen oder indem du die Datei auf dieses Fenster ziehst.\n\nIm Finder: Datei auswählen und die Leertaste drücken, dann erscheint die Vorschau. Auch die Dateisymbole zeigen den Pfad. Einrichten musst du sonst nichts: Die App muss nur im Ordner „Programme“ liegen und einmal geöffnet worden sein.\n\nIn der Vorschau und hier: Ziehen dreht, Ziehen mit gedrückter Wahltaste verschiebt, Scrollen zoomt, die Pfeiltasten blättern durch die Layer (oder Programmschritte). T zeigt von oben, F von vorne, I schräg. C oder der Knopf „Zentrieren“ holt alles wieder ins Bild, ein Doppelklick setzt die Ansicht zurück."))
         let button = NSButton(title: Lang.t("Open …", "Öffnen …"), target: self, action: #selector(openDocument(_:)))
         button.keyEquivalent = "\r"
         let formats = NSButton(title: Lang.t("Own formats …", "Eigene Formate …"), target: self, action: #selector(showFormats(_:)))
@@ -130,8 +130,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let no = NSButton(title: Lang.t("No", "Nein"), target: self, action: #selector(updatesNo(_:)))
             out.append(box([
                 label(Lang.t("New versions, messages and formats", "Neue Versionen, Nachrichten und Formate"), bold: true),
-                label(Lang.t("May the app ask parametricsolutions.de once a day? Only “ToolpathPreview” and the version number go along, nothing about your files. Nothing is installed by itself. You can change it later in the Toolpath Preview menu.",
-                             "Darf die App einmal am Tag bei parametricsolutions.de nachfragen? Mit geht nur „ToolpathPreview“ und die Versionsnummer, nichts über deine Dateien. Installiert wird nichts von selbst. Später änderbar im Menü Toolpath Preview."), size: 12, grey: true),
+                label(Lang.t("May the app check parametricsolutions.de for news once a day? Only “ToolpathPreview” and the version number are sent, nothing about your files. Nothing is installed automatically. You can change this later in the Toolpath Preview menu.",
+                             "Darf die App einmal am Tag bei parametricsolutions.de nach Neuigkeiten fragen? Dabei werden nur „ToolpathPreview“ und die Versionsnummer übertragen, nichts über deine Dateien. Installiert wird nichts automatisch. Du kannst das später im Menü „Toolpath Preview“ ändern."), size: 12, grey: true),
                 row([yes, no]),
             ]))
         }
@@ -233,8 +233,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let l = CustomFormat.all()
         var s: String
         if l.formats.isEmpty {
-            s = Lang.t("Own formats: none yet. Describe a file format in a small JSON file and the preview reads it, no programming.",
-                       "Eigene Formate: noch keine. Ein Dateiformat in einer kleinen JSON-Datei beschreiben, und die Vorschau liest es, ohne Programmieren.")
+            s = Lang.t("Own formats: none yet. Describe a file format in a small JSON file and the preview reads it, no programming needed.",
+                       "Eigene Formate: noch keine. Beschreibe ein Dateiformat in einer kleinen JSON-Datei, dann liest die Vorschau es, ganz ohne Programmieren.")
         } else {
             s = Lang.t("Own formats: ", "Eigene Formate: ") + l.formats.map { $0.name + " (." + $0.extensions.joined(separator: ", .") + ")" }.joined(separator: " · ")
         }
