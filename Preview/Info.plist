@@ -41,6 +41,8 @@
 				<string>com.mcneel.rhinoceros.gh</string>
 				<string>com.mcneel.rhinoceros.ghx</string>
 				<string>de.parametricsolutions.toolpath.other</string>
+				<string>com.bambulab.3mf</string>
+				<string>de.parametricsolutions.toolpath.package</string>
 			</array>
 			<key>QLSupportsSearchableItems</key>
 			<false/>

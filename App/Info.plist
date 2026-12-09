@@ -29,6 +29,8 @@
 				<string>com.mcneel.rhinoceros.gh</string>
 				<string>com.mcneel.rhinoceros.ghx</string>
 				<string>de.parametricsolutions.toolpath.other</string>
+				<string>com.bambulab.3mf</string>
+				<string>de.parametricsolutions.toolpath.package</string>
 				<string>public.plain-text</string>
 				<string>public.data</string>
 			</array>
@@ -53,7 +55,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.developer-tools</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>parametricsolutions · MIT licence</string>
+	<string>© 2026 Moritz Wesseler · PARAMETRIC Solutions · MIT licence</string>
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -247,6 +249,42 @@
 					<string>aptsource</string>
 					<string>cl</string>
 					<string>cldata</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>3MF model or sliced plate</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.bambulab.3mf</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>3mf</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Packed G-code (Prusa .bgcode, UltiMaker .ufp, FlashForge .gx)</string>
+			<key>UTTypeIdentifier</key>
+			<string>de.parametricsolutions.toolpath.package</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>bgcode</string>
+					<string>ufp</string>
+					<string>gx</string>
 				</array>
 			</dict>
 		</dict>
