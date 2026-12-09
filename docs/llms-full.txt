@@ -7,13 +7,13 @@ Language: de
 
 # Maschinencode ansehen, bevor die Maschine ihn liest.
 
-Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Kostenlos für den Mac.
+Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Fehlt dein Format, beschreibst du es in einer kleinen Datei. Kostenlos für den Mac.
 
 Für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>) Formate ansehen
 - Kostenlos, MIT-Lizenz
 - macOS 13 oder neuer
 - Apple Silicon und Intel
-- Keine Netzverbindung
+- Vorschau ohne Netzzugriff
 
 [Finder-Symbole von neun Beispieldateien: Druck, Fräsen, Plotter, Zünd-Relief, KUKA, ABB, UR, APT, Weber]
 
@@ -72,6 +72,25 @@ Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsc
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
 |Rhino-Modell |`.3dm` |Rhino 5 bis 9: Kurven, Flächenverbände schattiert mit Kanten, Extrusionen, Netze, Flächen, Punkte, Blöcke; Layer- und Objektfarben, ausgeblendete Objekte |
 |Grasshopper |`.gh .ghx` |die Leinwand wie gespeichert: Komponenten, Verbindungen, Gruppen, Panels, Slider, Notizen, nötige Plug-ins |
+|Eigenes Format |frei wählbar |in einer kleinen JSON-Datei beschrieben: so geht es |
+
+## Dein Format fehlt? Beschreib es.
+
+Ein Dateiformat in einer kleinen JSON-Datei beschreiben, und die Vorschau liest es sofort: ohne Programmieren, ohne neu zu bauen. Ablage › Eigene Formate … legt den Ordner mit zwei Beispielen an.
+
+[Vorschau einer Datei im eigenen Beispielformat: ein verdrehter Sechseckturm, Layer blau bis rot]
+
+Bekannte Sprache, eigene Endung
+Dein Drucker schreibt G-Code, speichert ihn aber als .prn: eine Zeile.
+
+`{ "name": "My printer", "extensions": ["prn"], "reader": "gcode" }`
+
+Eigene Schreibweise
+Je Zeilenart ein regulärer Ausdruck mit den Gruppen x, y, z, f und e.
+
+`{ "match": "^E (?<x>\S+) (?<y>\S+) (?<z>\S+)", "work": true }`
+
+Anleitung mit allen Schlüsseln (<https://github.com/Moeewe/toolpath-preview/blob/main/FORMATS.de.md>)
 
 11
 
@@ -110,7 +129,7 @@ Dann Systemeinstellungen > Datenschutz & Sicherheit öffnen und bei Toolpath Pre
 
 **Liest die App meine Dateien irgendwohin?**
 
-Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff.
+Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox und dürfen nur die Datei lesen, die du ansiehst. Die Vorschau hat keinen Netzzugriff. Die App fragt nur, wenn du einmal Ja sagst, höchstens einmal am Tag nach neuen Versionen, Nachrichten und Formaten; mit geht dabei nur der Name und die Versionsnummer.
 
 **Eine .mod-Datei ist Musik, keine ABB-Datei.**
 
@@ -128,13 +147,21 @@ Nein. Toolpath Preview liest .3dm, .gh und .ghx selbst. Gezeigt werden die gespe
 
 Rhino bringt eine eigene Quick-Look-Erweiterung mit. Welche gewinnt, entscheidet macOS. In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look lässt sich die von Rhino ausschalten.
 
+**Wie kommen neue Versionen und Formate zu mir?**
+
+Beim ersten Start fragt die App einmal, ob sie täglich nachsehen darf. Sagst du Ja, steht eine neue Version mit Download-Knopf im Willkommensfenster, neue Formate gelten sofort. Installiert wird nichts von selbst. Umschalten im Menü Toolpath Preview.
+
+**Kann ich ein Format teilen?**
+
+Gern: als Issue oder Pull Request auf GitHub, mit der JSON-Datei und einer kleinen erfundenen Beispieldatei. Gute Formate kommen für alle über die Updates.
+
 **Gibt es das für Windows?**
 
 Nein, nur für macOS 13 und neuer.
 
 Toolpath Preview für Mac laden (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
-Version 1.1.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.2.0 · Quellcode auf GitHub (<https://github.com/Moeewe/toolpath-preview>)
 
 ---
 
@@ -143,13 +170,13 @@ Language: en
 
 # See machine code before the machine reads it.
 
-Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Free for the Mac.
+Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Missing your format? Describe it in a small file. Free for the Mac.
 
 Download for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>) See the formats
 - Free, MIT licence
 - macOS 13 or later
 - Apple silicon and Intel
-- No network access
+- Preview without network access
 
 [Finder icons of nine sample files: print, milling, plotter, Zünd relief, KUKA, ABB, UR, APT, Weber]
 
@@ -208,6 +235,25 @@ Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF.
 |APT / CL |`.cls .apt .aptsource .cl .cldata` |GOTO, RAPID, FEDRAT, UNITS, LOADTL |
 |Rhino model |`.3dm` |Rhino 5 to 9: curves, polysurfaces shaded with edges, extrusions, meshes, surfaces, points, blocks; layer and object colours, hidden objects |
 |Grasshopper |`.gh .ghx` |the canvas as saved: components, wires, groups, panels, sliders, notes, plug-ins needed |
+|Own format |your choice |described in a small JSON file: how it works |
+
+## Your format is missing? Describe it.
+
+Describe a file format in a small JSON file and the preview reads it at once: no programming, no new build. File › Own Formats … makes the folder with two examples.
+
+[Preview of a file in the own example format: a twisted hexagon tower, layers blue to red]
+
+Known language, own ending
+Your printer writes G-code but saves it as .prn: one line.
+
+`{ "name": "My printer", "extensions": ["prn"], "reader": "gcode" }`
+
+Own syntax
+One regular expression per kind of line, with the groups x, y, z, f and e.
+
+`{ "match": "^E (?<x>\S+) (?<y>\S+) (?<z>\S+)", "work": true }`
+
+Guide with all keys (<https://github.com/Moeewe/toolpath-preview/blob/main/FORMATS.md>)
 
 11
 
@@ -246,7 +292,7 @@ Open System Settings > Privacy & Security and choose “Open Anyway” for Toolp
 
 **Does the app send my files anywhere?**
 
-No. The app and its preview run in the macOS sandbox, may read only the file you look at, and have no network access.
+No. The app and its preview run in the macOS sandbox and may read only the file you look at. The preview has no network access. Only if you say yes once does the app ask, at most once a day, for new versions, messages and formats; only its name and version number go along.
 
 **A .mod file is music, not ABB.**
 
@@ -264,11 +310,19 @@ No. Toolpath Preview reads .3dm, .gh and .ghx on its own. It shows the saved ren
 
 Rhino brings its own Quick Look extension. macOS decides which one wins. You can switch Rhino's off in System Settings > General > Login Items & Extensions > Quick Look.
 
+**How do new versions and formats reach me?**
+
+On first launch the app asks once whether it may check daily. If you say yes, a new version shows up with a download button in the welcome window, and new formats work at once. Nothing installs by itself. Switch it in the Toolpath Preview menu.
+
+**Can I share a format?**
+
+Please do: as a GitHub issue or pull request, with the JSON file and a small made-up sample. Good formats reach everyone through the updates.
+
 **Is there a Windows version?**
 
 No, macOS 13 and later only.
 
 Download Toolpath Preview for Mac (<https://github.com/Moeewe/toolpath-preview/releases/latest/download/Toolpath-Preview.dmg>)
 
-Version 1.1.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
+Version 1.2.0 · Source code on GitHub (<https://github.com/Moeewe/toolpath-preview>)
 

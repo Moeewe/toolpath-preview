@@ -39,3 +39,15 @@ if [ -n "${NOTARY_PROFILE:-}" ]; then
   spctl --assess --type open --context context:primary-signature -v "$DMG"
 fi
 shasum -a 256 "$ZIP" "$DMG"
+# status file for the update check (server/README.md): new version and download link, messages and formats stay
+python3 - "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")" <<'PY'
+import json, sys
+v = sys.argv[1]
+p = "server/status.json"
+s = json.load(open(p))
+s["version"] = v
+s["downloadURL"] = f"https://github.com/Moeewe/toolpath-preview/releases/download/v{v}/Toolpath-Preview.dmg"
+json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
+open(p, "a").write("\n")
+print(f"{p}: version {v}; upload it to https://parametricsolutions.de/apps/toolpath-preview/status.json after the GitHub release")
+PY

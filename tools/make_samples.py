@@ -234,6 +234,21 @@ def weber_dxr():
     write("pellet_print.dxr", L, crlf=True)
 
 
-for fn in (vase_gcode, pocket_nc, plot_plt, relief_zund, kuka_src, abb_mod, ur_script, apt_cls, weber_dxr):
+# 10. An own format (samples/formats/Example robot format.json): a made-up robot syntax, a twisted tower
+def own_format():
+    L = ["; made-up syntax for the own-format example, see FORMATS.md", "TRAVEL 40 0 0.8"]
+    for l in range(60):
+        z = 0.8 + l * 1.6
+        L.append(f"LAYER {l + 1}")
+        r = 40 + 6 * math.sin(l / 9)
+        turn = l * 0.02
+        for k in range(1, 7):
+            a = turn + k * math.pi / 3
+            L.append(f"EXTRUDE {f(r * math.cos(a))} {f(r * math.sin(a))} {f(z)} SPEED 30")
+    L.append("TRAVEL 0 0 120")
+    write("tower.tpdemo", L)
+
+
+for fn in (vase_gcode, pocket_nc, plot_plt, relief_zund, kuka_src, abb_mod, ur_script, apt_cls, weber_dxr, own_format):
     fn()
 print("samples written to", os.path.abspath(OUT))

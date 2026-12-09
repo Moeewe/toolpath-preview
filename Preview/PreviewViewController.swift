@@ -11,6 +11,8 @@ class PreviewViewController: NSViewController, QLPreviewingController {
     }
 
     func preparePreviewOfFile(at url: URL, completionHandler handler: @escaping (Error?) -> Void) {
+        // the endings kept for own formats reach this preview even without a format: leave those to macOS right away
+        guard Document.canOpen(url) else { handler(Toolpath.NotAToolpath()); return }
         DispatchQueue.global(qos: .userInitiated).async {
             do {
                 let d = try Document.load(url: url)

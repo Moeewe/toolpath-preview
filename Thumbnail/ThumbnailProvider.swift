@@ -5,6 +5,8 @@ import QuickLookThumbnailing
 /// canvas. Rhino models keep the icon Rhino gives them.
 class ThumbnailProvider: QLThumbnailProvider {
     override func provideThumbnail(for request: QLFileThumbnailRequest, _ handler: @escaping (QLThumbnailReply?, Error?) -> Void) {
+        // an ending kept for own formats, but no format names it: the normal icon, without reading the file
+        guard Document.canOpen(request.fileURL) else { handler(nil, Toolpath.NotAToolpath()); return }
         do {
             let d = try Document.load(url: request.fileURL)
             let side = min(request.maximumSize.width, request.maximumSize.height)

@@ -1,6 +1,6 @@
 # Toolpath Preview
 
-**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Rhino `.3dm` models and Grasshopper `.gh` / `.ghx` canvases, too. Finder icons show the path, too.
+**See machine code before the machine reads it.** A free macOS Quick Look extension: select a G-code, HP-GL, KUKA, ABB, UR or Weber DXR file in Finder, press the space bar, and the toolpath shows up in 3D. Rhino `.3dm` models and Grasshopper `.gh` / `.ghx` canvases, too. Finder icons show the path, too. Your machine writes its own format? Describe it in a small JSON file and the preview reads it ([own formats](#own-formats)).
 
 Website: https://moeewe.github.io/toolpath-preview/ · [Deutsch](README.de.md)
 
@@ -39,13 +39,31 @@ Files without any extrusion count as milling programs (G1–G3 cut, G0 travels);
 
 Not included yet: Heidenhain conversational, Fanuc TP, binary G-code (`.bgcode`), 3MF. Issues and pull requests welcome.
 
+## Own formats
+
+Your machine writes something else? Describe the format in a small JSON file, no programming and no new
+build: menu **File › Own Formats …** makes the folder with two examples. A G-code dialect with its own
+ending is one line (`"reader": "gcode"`); an own syntax gets one regular expression per kind of line.
+How it works: [FORMATS.md](FORMATS.md).
+
+![Toolpath Preview showing a file in an own format](site/assets/en-ownformat.jpg)
+
+## Updates and messages
+
+On first launch the app asks once whether it may check for new versions, messages and formats, at most once a day.
+If you say yes, a new version shows up with a download button in the welcome window; nothing installs by itself.
+New formats from the update file work at once, but never take over an ending the app or you already read.
+Details: [server/README.md](server/README.md) (German).
+
 ## Checks
 
 Shown in red at the top of the preview: NaN values, print moves below Z 0, print programs that extrude nothing, robot targets that are missing from the file, and for `.dxr` the rules of the Weber control (name ≤ 45 characters, only `A–Z 0–9 _ -`, CR LF line ends, plain ASCII).
 
 ## Privacy
 
-The app and both extensions run in the macOS App Sandbox with read access only to the file you look at, and no network entitlement.
+The app and both extensions run in the macOS App Sandbox with read access only to the file you look at. The Quick Look
+extensions have no network entitlement. The app asks for new versions, messages and formats at most once a day, and
+only after you say yes once in its welcome window; only “ToolpathPreview/<version>” goes along ([server/README.md](server/README.md)).
 
 ## Build
 

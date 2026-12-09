@@ -6,7 +6,7 @@ Facts on this page come from the code (Shared/*Reader.swift) and from measuremen
 """
 from wsys import btn, hero, section, head, steps, stats, table, faq_html, callout, ticks
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 REPO = "https://github.com/Moeewe/toolpath-preview"
 DOWNLOAD = REPO + "/releases/latest/download/Toolpath-Preview.dmg"
 # page on parametricsolutions.de (WordPress + TranslatePress, German at /de/toolpath-preview/); the fragment is
@@ -27,7 +27,7 @@ CONFIG = dict(
         "favicon.png", "icon.png", "icons.png",
         "de-vase.jpg", "de-pocket.jpg", "de-relief_zund.jpg", "de-robot_kuka.jpg", "de-robot_ur.jpg", "de-plot.jpg",
         "en-vase.jpg", "en-pocket.jpg", "en-relief_zund.jpg", "en-robot_kuka.jpg", "en-robot_ur.jpg", "en-plot.jpg",
-        "de-rhino.jpg", "de-grasshopper.jpg", "en-rhino.jpg", "en-grasshopper.jpg"]],
+        "de-rhino.jpg", "de-grasshopper.jpg", "en-rhino.jpg", "en-grasshopper.jpg", "de-ownformat.jpg", "en-ownformat.jpg"]],
     tokens=dict(light={"--accent": "#2a6bdc", "--accent-ink": "#1f56b5", "--accent-soft": "#dce8fb", "--on-accent": "#ffffff"},
                 dark={"--accent": "#6d9cf0", "--accent-ink": "#9dbcf5", "--accent-soft": "#16284a", "--on-accent": "#0b1424"}),
     nav=["home"],
@@ -90,14 +90,16 @@ def home(L, ctx):
         ("Grasshopper", "<code>.gh .ghx</code>",
          t("die Leinwand wie gespeichert: Komponenten, Verbindungen, Gruppen, Panels, Slider, Notizen, nötige Plug-ins",
            "the canvas as saved: components, wires, groups, panels, sliders, notes, plug-ins needed")),
+        (t("Eigenes Format", "Own format"), t("frei wählbar", "your choice"),
+         t('in einer kleinen JSON-Datei beschrieben: <a href="#eigene-formate">so geht es</a>', 'described in a small JSON file: <a href="#own-formats">how it works</a>')),
     ]
     return (
         hero([t("Maschinencode ansehen,", "See machine code"), t('<span class="hl">bevor</span> die Maschine ihn liest.', '<span class="hl">before</span> the machine reads it.')],
-             t("Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Kostenlos für den Mac.",
-               "Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Free for the Mac."),
+             t("Leertaste im Finder, und G-Code, HP-GL, KUKA-, ABB- und UR-Programme erscheinen als 3D-Pfad. Rhino-Modelle und Grasshopper-Definitionen auch, ohne Rhino zu starten. Fehlt dein Format, beschreibst du es in einer kleinen Datei. Kostenlos für den Mac.",
+               "Press the space bar in Finder and G-code, HP-GL, KUKA, ABB and UR programs show up as 3D paths. Rhino models and Grasshopper definitions too, without starting Rhino. Missing your format? Describe it in a small file. Free for the Mac."),
              [btn(DOWNLOAD, t("Für Mac laden", "Download for Mac"), solid=True), btn("#" + fmt_id, t("Formate ansehen", "See the formats"))],
              [t("Kostenlos, MIT-Lizenz", "Free, MIT licence"), t("macOS 13 oder neuer", "macOS 13 or later"), t("Apple Silicon und Intel", "Apple silicon and Intel"),
-              t("Keine Netzverbindung", "No network access")],
+              t("Vorschau ohne Netzzugriff", "Preview without network access")],
              kicker=f'<img class="hero-icon" src="{ctx.asset("icon.png")}" alt="" width="112" height="112">')
         + section(f'<div class="icons-wrap"><img class="icons" src="{ctx.asset("icons.png")}" width="2288" height="240" '
                   f'alt="{t("Finder-Symbole von neun Beispieldateien: Druck, Fräsen, Plotter, Zünd-Relief, KUKA, ABB, UR, APT, Weber", "Finder icons of nine sample files: print, milling, plotter, Zünd relief, KUKA, ABB, UR, APT, Weber")}"></div>'
@@ -127,6 +129,22 @@ def home(L, ctx):
                   + table([t("Format", "Format"), t("Endungen", "Extensions"), t("Verstanden", "Understood")], rows,
                           caption=t("Nicht dabei: Heidenhain Klartext, Fanuc TP, Binär-G-Code (.bgcode), 3MF. Wünsche gern als Issue auf GitHub.",
                                     "Not included: Heidenhain conversational, Fanuc TP, binary G-code (.bgcode), 3MF. Requests welcome as GitHub issues.")))
+        + section(head(t("Dein Format fehlt? Beschreib es.", "Your format is missing? Describe it."),
+                       t("Ein Dateiformat in einer kleinen JSON-Datei beschreiben, und die Vorschau liest es sofort: ohne Programmieren, ohne neu zu bauen. "
+                         "Ablage › Eigene Formate … legt den Ordner mit zwei Beispielen an.",
+                         "Describe a file format in a small JSON file and the preview reads it at once: no programming, no new build. "
+                         "File › Own Formats … makes the folder with two examples."), id=t("eigene-formate", "own-formats"))
+                  + '<div class="shots fmtshots">'
+                  + shot(ctx, L, "ownformat", t("Vorschau einer Datei im eigenen Beispielformat: ein verdrehter Sechseckturm, Layer blau bis rot", "Preview of a file in the own example format: a twisted hexagon tower, layers blue to red"), 1028)
+                  + '<div class="fmt2">'
+                  + f'<div><p><b>{t("Bekannte Sprache, eigene Endung", "Known language, own ending")}</b><br>'
+                  + t("Dein Drucker schreibt G-Code, speichert ihn aber als .prn: eine Zeile.", "Your printer writes G-code but saves it as .prn: one line.")
+                  + '</p><pre><code>{\n  "name": "My printer",\n  "extensions": ["prn"],\n  "reader": "gcode"\n}</code></pre></div>'
+                  + f'<div><p><b>{t("Eigene Schreibweise", "Own syntax")}</b><br>'
+                  + t("Je Zeilenart ein regulärer Ausdruck mit den Gruppen x, y, z, f und e.", "One regular expression per kind of line, with the groups x, y, z, f and e.")
+                  + '</p><pre><code>{\n  "match": "^E (?&lt;x&gt;\\S+) (?&lt;y&gt;\\S+) (?&lt;z&gt;\\S+)",\n  "work": true\n}</code></pre></div>'
+                  + f'<p><a href="{REPO}/blob/main/{t("FORMATS.de.md", "FORMATS.md")}">{t("Anleitung mit allen Schlüsseln", "Guide with all keys")}</a></p>'
+                  + '</div></div>', band=True)
         + section(stats([("11", t("Formatfamilien", "format families"), t("Druck, Fräsen, Plotter, Roboter, Rhino, Grasshopper", "print, milling, plotter, robot, Rhino, Grasshopper"), True),
                          ("33", t("Dateiendungen", "file extensions"), t("eine App für alle", "one app for all of them")),
                          ("0,2 s", "für 220 000 Bewegungen", "Lesezeit, gemessen auf einem Mac mit M-Chip") if L == "de" else
@@ -150,22 +168,26 @@ def FAQ(L):
             ("Was kostet es?", "Nichts. Toolpath Preview ist quelloffen unter der MIT-Lizenz."),
             ("Die Leertaste zeigt nur Text.", "Das Programm muss in „Programme“ liegen und einmal geöffnet worden sein. Hilft das nicht: Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look, dort Toolpath Preview einschalten. Oder im Terminal <code>qlmanage -r</code> ausführen."),
             ("macOS warnt beim ersten Öffnen.", "Dann Systemeinstellungen > Datenschutz & Sicherheit öffnen und bei Toolpath Preview „Dennoch öffnen“ wählen. Das ist nur einmal nötig."),
-            ("Liest die App meine Dateien irgendwohin?", "Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox, dürfen nur die Datei lesen, die du ansiehst, und haben keinen Netzzugriff."),
+            ("Liest die App meine Dateien irgendwohin?", "Nein. Die App und ihre Vorschau laufen in der macOS-Sandbox und dürfen nur die Datei lesen, die du ansiehst. Die Vorschau hat keinen Netzzugriff. Die App fragt nur, wenn du einmal Ja sagst, höchstens einmal am Tag nach neuen Versionen, Nachrichten und Formaten; mit geht dabei nur der Name und die Versionsnummer."),
             ("Eine .mod-Datei ist Musik, keine ABB-Datei.", "Dann gibt die Vorschau ab und macOS zeigt, was es sonst zeigt."),
             ("Stimmt die angezeigte Zeit?", "Steht eine Zeit im Dateikopf, wird sie gezeigt und als „Datei“ markiert. Sonst ist es eine Schätzung aus Weg und Vorschub, ohne Beschleunigung, also eher zu kurz."),
             ("Muss Rhino installiert sein?", "Nein. Toolpath Preview liest .3dm, .gh und .ghx selbst. Gezeigt werden die gespeicherten Render-Netze; Flächenverbände ohne Render-Netz erscheinen als Kanten."),
             ("Bei .3dm kommt Rhinos eigene Vorschau.", "Rhino bringt eine eigene Quick-Look-Erweiterung mit. Welche gewinnt, entscheidet macOS. In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen > Quick Look lässt sich die von Rhino ausschalten."),
+            ("Wie kommen neue Versionen und Formate zu mir?", "Beim ersten Start fragt die App einmal, ob sie täglich nachsehen darf. Sagst du Ja, steht eine neue Version mit Download-Knopf im Willkommensfenster, neue Formate gelten sofort. Installiert wird nichts von selbst. Umschalten im Menü Toolpath Preview."),
+            ("Kann ich ein Format teilen?", "Gern: als Issue oder Pull Request auf GitHub, mit der JSON-Datei und einer kleinen erfundenen Beispieldatei. Gute Formate kommen für alle über die Updates."),
             ("Gibt es das für Windows?", "Nein, nur für macOS 13 und neuer."),
         ]
     return [
         ("What does it cost?", "Nothing. Toolpath Preview is open source under the MIT licence."),
         ("The space bar shows only text.", "The app has to be in Applications and opened once. If that does not help: System Settings > General > Login Items & Extensions > Quick Look, switch on Toolpath Preview. Or run <code>qlmanage -r</code> in Terminal."),
         ("macOS warns on first launch.", "Open System Settings > Privacy & Security and choose “Open Anyway” for Toolpath Preview. You only need to do this once."),
-        ("Does the app send my files anywhere?", "No. The app and its preview run in the macOS sandbox, may read only the file you look at, and have no network access."),
+        ("Does the app send my files anywhere?", "No. The app and its preview run in the macOS sandbox and may read only the file you look at. The preview has no network access. Only if you say yes once does the app ask, at most once a day, for new versions, messages and formats; only its name and version number go along."),
         ("A .mod file is music, not ABB.", "Then the preview steps aside and macOS shows what it would show anyway."),
         ("Is the time right?", "If the file header carries a time, it is shown and marked “file”. Otherwise it is an estimate from length and feed, without acceleration, so rather too short."),
         ("Does Rhino have to be installed?", "No. Toolpath Preview reads .3dm, .gh and .ghx on its own. It shows the saved render meshes; polysurfaces without a render mesh appear as edges."),
         ("For .3dm I get Rhino's own preview.", "Rhino brings its own Quick Look extension. macOS decides which one wins. You can switch Rhino's off in System Settings > General > Login Items & Extensions > Quick Look."),
+        ("How do new versions and formats reach me?", "On first launch the app asks once whether it may check daily. If you say yes, a new version shows up with a download button in the welcome window, and new formats work at once. Nothing installs by itself. Switch it in the Toolpath Preview menu."),
+        ("Can I share a format?", "Please do: as a GitHub issue or pull request, with the JSON file and a small made-up sample. Good formats reach everyone through the updates."),
         ("Is there a Windows version?", "No, macOS 13 and later only."),
     ]
 

@@ -10,6 +10,15 @@ enum Document {
     static let modelExtensions = ["3dm"]
     static let graphExtensions = ["gh", "ghx"]
 
+    /// Built-in ending or one from the formats folder. The preview also gets the endings kept for own
+    /// formats (CustomFormat.quickLookEndings): without a format it steps aside at once.
+    static func canOpen(_ url: URL) -> Bool {
+        let ext = url.pathExtension.lowercased()
+        if modelExtensions.contains(ext) || graphExtensions.contains(ext) { return true }
+        if Toolpath.extensions.values.contains(where: { $0.contains(ext) }) { return true }
+        return CustomFormat.format(for: ext) != nil || CustomFormat.serverFormat(for: ext) != nil
+    }
+
     static func load(url: URL) throws -> Document {
         let ext = url.pathExtension.lowercased()
         if modelExtensions.contains(ext) {

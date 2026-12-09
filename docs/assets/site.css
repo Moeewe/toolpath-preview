@@ -199,9 +199,15 @@ mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBo
 .center{text-align:center}
 .center .btn{margin:0 auto var(--s4)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-.hero .kicker::before,.hero .kicker::after{display:none}
+.tpp .hero .kicker::before,.tpp .hero .kicker::after,.hero .kicker::before,.hero .kicker::after{display:none}
 .icons-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:760px){.icons{width:auto;max-width:none;height:84px}}
+.fmt2{display:grid;grid-template-columns:1fr;gap:var(--s3);align-content:start}
+.fmt2>div{min-width:0}
+.fmt2 pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+.fmt2 p{margin:0 0 var(--s2)}
+.fmt2 pre{margin:0}
+.fmtshots{align-items:start}
 html{background:var(--bg);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}

@@ -102,9 +102,35 @@ final class Toolpath {
         var errorDescription: String? { Lang.t("This file holds no machine moves.", "Diese Datei enthält keine Maschinenbewegungen.") }
     }
 
+    /// Name of the own format (from the formats folder) that read this file, if any.
+    var customFormat: String?
+
     static func load(url: URL) throws -> Toolpath {
         let data = try Data(contentsOf: url, options: .mappedIfSafe)
         let ext = url.pathExtension.lowercased()
+        // an own format for this ending comes first, also over the built-in ones; one from the server
+        // only for endings no built-in reader knows
+        let builtIn = extensions.values.contains { $0.contains(ext) }
+        if let cf = CustomFormat.format(for: ext) ?? (builtIn ? nil : CustomFormat.serverFormat(for: ext)) {
+            let p = Toolpath()
+            p.name = url.lastPathComponent
+            if let r = cf.reader, let k = Kind(name: r) {
+                data.withUnsafeBytes { raw in read(k, raw.bindMemory(to: UInt8.self), into: p) }
+            } else {
+                cf.read(String(decoding: data, as: UTF8.self), into: p)
+            }
+            p.format = cf.name
+            switch cf.process?.lowercased() {
+            case "cut": p.process = .cut
+            case "plot": p.process = .plot
+            case "robot": p.process = .robot
+            case "print": p.process = .print
+            default: break
+            }
+            p.customFormat = cf.name
+            if p.segmentCount > 0 { p.finish() }
+            return p
+        }
         let first = Kind.allCases.first { extensions[$0]?.contains(ext) == true }
         // the extension decides first; content sniffing for the rest and as a fallback
         var order: [Kind] = []
@@ -115,23 +141,7 @@ final class Toolpath {
         for k in order {
             let p = Toolpath()
             p.name = url.lastPathComponent
-            data.withUnsafeBytes { raw in
-                let bytes = raw.bindMemory(to: UInt8.self)
-                switch k {
-                case .gcode: GcodeReader.read(bytes, into: p)
-                case .hpgl: HpglReader.read(bytes, into: p)
-                case .krl: RobotReaders.krl(bytes, into: p)
-                case .rapid: RobotReaders.rapid(bytes, into: p)
-                case .urscript: RobotReaders.urscript(bytes, into: p)
-                case .apt: RobotReaders.apt(bytes, into: p)
-                }
-                if k == .gcode {
-                    var lf = 0, high = 0, prev: UInt8 = 0
-                    for c in bytes { if c == 10 && prev != 13 { lf += 1 } else if c > 126 { high += 1 }; prev = c }
-                    p.lfOnlyLines = lf
-                    p.nonAsciiBytes = high
-                }
-            }
+            data.withUnsafeBytes { raw in read(k, raw.bindMemory(to: UInt8.self), into: p) }
             if p.segmentCount > 0 { best = p; break }
             if best == nil, k == first { best = p }
         }
@@ -140,6 +150,23 @@ final class Toolpath {
         p.finish()
         if ext == "dxr" { p.format = "Weber DXR" }
         return p
+    }
+
+    static func read(_ k: Kind, _ bytes: UnsafeBufferPointer<UInt8>, into p: Toolpath) {
+        switch k {
+        case .gcode: GcodeReader.read(bytes, into: p)
+        case .hpgl: HpglReader.read(bytes, into: p)
+        case .krl: RobotReaders.krl(bytes, into: p)
+        case .rapid: RobotReaders.rapid(bytes, into: p)
+        case .urscript: RobotReaders.urscript(bytes, into: p)
+        case .apt: RobotReaders.apt(bytes, into: p)
+        }
+        if k == .gcode {
+            var lf = 0, high = 0, prev: UInt8 = 0
+            for c in bytes { if c == 10 && prev != 13 { lf += 1 } else if c > 126 { high += 1 }; prev = c }
+            p.lfOnlyLines = lf
+            p.nonAsciiBytes = high
+        }
     }
 
     /// Guesses the format from the first few kilobytes.

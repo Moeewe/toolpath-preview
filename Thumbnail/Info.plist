@@ -37,6 +37,7 @@
 				<string>org.videolan.mod</string>
 				<string>com.mcneel.rhinoceros.gh</string>
 				<string>com.mcneel.rhinoceros.ghx</string>
+				<string>de.parametricsolutions.toolpath.other</string>
 			</array>
 			<key>QLThumbnailMinimumDimension</key>
 			<integer>0</integer>

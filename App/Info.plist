@@ -28,7 +28,9 @@
 				<string>com.mcneel.rhinoceros.3dm</string>
 				<string>com.mcneel.rhinoceros.gh</string>
 				<string>com.mcneel.rhinoceros.ghx</string>
+				<string>de.parametricsolutions.toolpath.other</string>
 				<string>public.plain-text</string>
+				<string>public.data</string>
 			</array>
 		</dict>
 	</array>
@@ -245,6 +247,40 @@
 					<string>aptsource</string>
 					<string>cl</string>
 					<string>cldata</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Machine program</string>
+			<key>UTTypeIdentifier</key>
+			<string>de.parametricsolutions.toolpath.other</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>toolpath</string>
+					<string>tpx</string>
+					<string>tpdemo</string>
+					<string>prn</string>
+					<string>sbp</string>
+					<string>jbi</string>
+					<string>mpr</string>
+					<string>cix</string>
+					<string>bpp</string>
+					<string>xxl</string>
+					<string>hnc</string>
+					<string>fnc</string>
+					<string>anc</string>
+					<string>knc</string>
+					<string>ncf</string>
+					<string>dnc</string>
+					<string>gcd</string>
+					<string>pim</string>
 				</array>
 			</dict>
 		</dict>

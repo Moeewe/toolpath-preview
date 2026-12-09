@@ -1,0 +1,5 @@
+{
+  "name": "Example G-code dialect",
+  "extensions": ["gcx", "prn"],
+  "reader": "gcode"
+}

@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     ENABLE_HARDENED_RUNTIME: YES
@@ -20,7 +20,15 @@ targets:
   ToolpathPreview:
     type: application
     platform: macOS
-    sources: [App, Shared]
+    sources:
+      - App
+      - Shared
+      # examples the app copies into the formats folder
+      - path: samples/formats
+        type: folder
+        buildPhase: resources
+      - path: samples/tower.tpdemo
+        buildPhase: resources
     settings:
       base:
         PRODUCT_NAME: "Toolpath Preview"
@@ -86,16 +94,27 @@ targets:
             UTTypeConformsTo: [public.plain-text]
             UTTypeTagSpecification:
               public.filename-extension: [cls, apt, aptsource, cl, cldata]
+          # endings kept free for own formats (FORMATS.md): the space bar works for them once a format names them.
+          # Same list as CustomFormat.quickLookEndings.
+          - UTTypeIdentifier: de.parametricsolutions.toolpath.other
+            UTTypeDescription: Machine program
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [toolpath, tpx, tpdemo, prn, sbp, jbi, mpr, cix, bpp, xxl, hnc, fnc, anc, knc, ncf, dnc, gcd, pim]
         CFBundleDocumentTypes:
           - CFBundleTypeName: Machine program
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
-            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, public.plain-text]
+            LSItemContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other, public.plain-text, public.data]
     entitlements:
       path: App/App.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
+        # own formats (JSON) in ~/Library/Application Support/Toolpath Preview/Formats: the app makes the folder and the example
+        com.apple.security.temporary-exception.files.home-relative-path.read-write: ["/Library/Application Support/Toolpath Preview/"]
+        # update check (App/Updates.swift), only after the person said yes; the Quick Look extensions stay offline
+        com.apple.security.network.client: true
     dependencies:
       - target: ToolpathQuickLook
       - target: ToolpathThumbnail
@@ -119,12 +138,13 @@ targets:
           NSExtensionAttributes:
             QLIsDataBasedPreview: false
             QLSupportsSearchableItems: false
-            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx]
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.3dm, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other]
     entitlements:
       path: Preview/Preview.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-only: ["/Library/Application Support/Toolpath Preview/"]
   ToolpathThumbnail:
     type: app-extension
     platform: macOS
@@ -145,9 +165,10 @@ targets:
           NSExtensionAttributes:
             QLThumbnailMinimumDimension: 0
             # Rhino models keep the icons Rhino draws; Grasshopper files get their canvas
-            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx]
+            QLSupportedContentTypes: [de.parametricsolutions.toolpath.gcode, de.parametricsolutions.toolpath.dxr, de.parametricsolutions.toolpath.hpgl, de.parametricsolutions.toolpath.krl, de.parametricsolutions.toolpath.rapid, de.parametricsolutions.toolpath.urscript, de.parametricsolutions.toolpath.apt, de.parametricsolutions.larger.dxr, org.videolan.mod, com.mcneel.rhinoceros.gh, com.mcneel.rhinoceros.ghx, de.parametricsolutions.toolpath.other]
     entitlements:
       path: Thumbnail/Thumbnail.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-only: ["/Library/Application Support/Toolpath Preview/"]

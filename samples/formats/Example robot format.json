@@ -1,0 +1,13 @@
+{
+  "name": "Example robot format",
+  "extensions": ["tpdemo"],
+  "process": "print",
+  "units": 1,
+  "feedUnit": "mm/s",
+  "comment": [";"],
+  "layer": "^LAYER\\s+(?<n>\\d+)",
+  "moves": [
+    { "match": "^TRAVEL\\s+(?<x>\\S+)\\s+(?<y>\\S+)\\s+(?<z>\\S+)", "work": false },
+    { "match": "^EXTRUDE\\s+(?<x>\\S+)\\s+(?<y>\\S+)\\s+(?<z>\\S+)(?:\\s+SPEED\\s+(?<f>\\S+))?", "work": true }
+  ]
+}

@@ -62,7 +62,12 @@ final class CanvasView: NSView {
         o.dark = dark
         o.lineWidth = 1.1
         if p.segmentCount == 0 {
-            drawText([(Lang.t("No moves found in this file.", "Keine Bewegungen in dieser Datei gefunden."), true, nil)], at: CGPoint(x: 16, y: bounds.maxY - 16))
+            var l: [(String, Bool, NSColor?)] = [(Lang.t("No moves found in this file.", "Keine Bewegungen in dieser Datei gefunden."), true, nil)]
+            if let f = p.customFormat {
+                l.append((Lang.t("Read with your own format \u{201C}\(f)\u{201D}: no pattern in \u{201C}moves\u{201D} matched a line. Check the patterns in the formats folder.",
+                                 "Gelesen mit deinem eigenen Format \u{201E}\(f)\u{201C}: kein Muster in \u{201E}moves\u{201C} passte auf eine Zeile. Die Muster im Formate-Ordner prüfen."), false, .systemOrange))
+            }
+            drawText(l, at: CGPoint(x: 16, y: bounds.maxY - 16))
             return
         }
         Renderer.draw(p, in: ctx, rect: bounds, camera: camera, options: o)
@@ -73,6 +78,7 @@ final class CanvasView: NSView {
         var l: [(String, Bool, NSColor?)] = []
         l.append((p.name, true, nil))
         var kind = p.format
+        if p.customFormat != nil { kind += Lang.t(" (own format)", " (eigenes Format)") }
         if !p.machine.isEmpty { kind += " · " + p.machine }
         let layers = p.headerLayers ?? p.layerCount
         kind += " · " + Fmt.n(Double(p.moves), 0) + Lang.t(" moves", " Bewegungen")

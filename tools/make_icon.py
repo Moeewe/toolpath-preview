@@ -38,16 +38,16 @@ def P(x, y, z):
     return (S * Q / 2 + u * 2.8 * Q, S * Q / 2 + 70 * Q - v * 2.8 * Q)
 
 
-# build plate grid, kept inside the card
+# grid and vase are drawn on their own layers first, then moved together so the vase sits exactly in
+# the middle of the card (by its drawn outline, not by its 3D centre, which lies lower on screen)
 grid = Image.new("RGBA", img.size, (0, 0, 0, 0))
 gd = ImageDraw.Draw(grid)
 for g in range(-100, 101, 40):
     gd.line([P(g, -100, -60), P(g, 100, -60)], fill=(0, 0, 0, 26), width=2 * Q)
     gd.line([P(-100, g, -60), P(100, g, -60)], fill=(0, 0, 0, 26), width=2 * Q)
-mask = Image.new("L", img.size, 0)
-ImageDraw.Draw(mask).rounded_rectangle([m + 8 * Q, m + 8 * Q, S * Q - m - 8 * Q, S * Q - m - 8 * Q], radius=178 * Q, fill=255)
-img.paste(grid, (0, 0), Image.composite(grid, Image.new("RGBA", img.size, (0, 0, 0, 0)), mask))
 
+vase = Image.new("RGBA", img.size, (0, 0, 0, 0))
+vd = ImageDraw.Draw(vase)
 layers = 22
 for L in range(layers):
     z = -60 + L * 6.2
@@ -57,7 +57,17 @@ for L in range(layers):
         a = math.radians(i) + L * 0.035
         r = r0 + 9 * math.cos(6 * a)
         pts.append(P(r * math.cos(a), r * math.sin(a), z))
-    d.line(pts, fill=col(L / (layers - 1)), width=9 * Q, joint="curve")
+    vd.line(pts, fill=col(L / (layers - 1)), width=9 * Q, joint="curve")
+
+x0, y0, x1, y1 = vase.getbbox()
+dx, dy = round(S * Q / 2 - (x0 + x1) / 2), round(S * Q / 2 - (y0 + y1) / 2)
+grid = grid.transform(img.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
+vase = vase.transform(img.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
+mask = Image.new("L", img.size, 0)
+ImageDraw.Draw(mask).rounded_rectangle([m + 8 * Q, m + 8 * Q, S * Q - m - 8 * Q, S * Q - m - 8 * Q], radius=178 * Q, fill=255)
+img.paste(grid, (0, 0), Image.composite(grid, Image.new("RGBA", img.size, (0, 0, 0, 0)), mask))
+img.alpha_composite(vase)
+print("vase moved by", dx / Q, dy / Q, "px")
 
 img = img.resize((S, S), Image.LANCZOS)
 os.makedirs(os.path.join(ROOT, "site", "assets"), exist_ok=True)
