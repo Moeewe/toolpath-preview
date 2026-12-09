@@ -17,4 +17,4 @@
 .fmt2 p{margin:0 0 var(--s2)}
 .fmt2 pre{margin:0}
 .fmtshots{align-items:start}
-.tpp h1,.tpp h2,.tpp h3,.tpp h4{-webkit-hyphens:manual;hyphens:manual}
+.tpp :is(h1,h2,h3,h4){-webkit-hyphens:manual!important;hyphens:manual!important}
